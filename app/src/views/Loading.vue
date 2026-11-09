@@ -8,11 +8,11 @@
       <!-- login Button -->
       <div class="login-btn-container" v-if="isReady">
           <div class="login-group">
-              <img src="@/assets/img/ui/guest_login.png" class="login-btn" alt="游客进入" @click="toIndex()">
-          </div>
-          <div class="login-group">
               <img src="@/assets/img/ui/user_login.png" class="login-btn" alt="登录游戏" @click="handleLoginButtonClick()">
               <span class="register-text" @click="toRegister()">注册账号</span>
+          </div>
+          <div class="login-group">
+              <img src="@/assets/img/ui/guest_login.png" class="login-btn" alt="游客进入" @click="toIndex()">
           </div>
       </div>
     </div>
@@ -482,14 +482,8 @@ export default {
     handleLoginButtonClick() {
       const userData = storage.local.get('user');
       
-      if (!userData) {
+      if (!userData || !userData.node || !userData.username || !userData.token) {
         // 如果没有用户信息，弹出登录框
-        this.showLoginModal = true;
-        return;
-      }
-      // 如果有用户信息，尝试连接 websocket
-      const node = userData.node || userData.Node;
-      if (!node) {
         ElMessage.error('用户信息不完整，请重新登录');
         this.showLoginModal = true;
         return;
@@ -807,13 +801,10 @@ export default {
 }
 
 .login-btn-container {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
   display: flex;
-  gap: 20px; /* 按钮之间的间隔 */
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
 }
 
 .login-btn {

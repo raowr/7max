@@ -1,0 +1,616 @@
+2026-11-09T13:20:47.204+08:00 {7cd7745be448e618912466315c26177d} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA0MzEwfQ.7kTkQFGkTO1gNSYjxS5p4qbEhPtkrv978l1izguGZUE HTTP/1.1" 27016.500, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:20:52.280+08:00 {e0b3cc8ae548e6189224663127c0ec72} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA0MzEwfQ.7kTkQFGkTO1gNSYjxS5p4qbEhPtkrv978l1izguGZUE HTTP/1.1" 14917.200, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:33:11.650+08:00 {1cf053b19149e6180f26663162f25829} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA0OTMzfQ.6BTTRSmdmdfE6eES9QczYkpBLNNpFRexB6hxeFQfewE HTTP/1.1" 2651.400, 192.168.1.197, "", "Mozilla/5.0 (Linux; Android 9; COR-AL10 Build/HUAWEICOR-AL10; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/88.0.4324.93 Mobile Safari/537.36", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:33:11.716+08:00 {980b3bb59149e61810266631cb537efe} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA0OTMzfQ.6BTTRSmdmdfE6eES9QczYkpBLNNpFRexB6hxeFQfewE HTTP/1.1" 3235.000, 192.168.1.197, "", "Mozilla/5.0 (Linux; Android 9; COR-AL10 Build/HUAWEICOR-AL10; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/88.0.4324.93 Mobile Safari/537.36", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:33:21.959+08:00 {485be0179449e61849266631f982c03c} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 3504.800, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:33:27.971+08:00 {50a8e77d9549e61852266631385822c5} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 5889.200, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:33:33.975+08:00 {4cff0ee49649e61857266631b662f199} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 2188.100, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:33:39.963+08:00 {4442c8489849e6185c266631881b7b1c} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 4672.700, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:33:45.973+08:00 {d899e8ae9949e618612666319ebf0cf1} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 6116.400, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:33:51.985+08:00 {7c1822159b49e61862266631a79bd093} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 8199.300, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:33:57.981+08:00 {6c9c977a9c49e61867266631b53deede} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 7023.600, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:34:03.975+08:00 {74b122e09d49e6186c266631968b3ac0} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 2987.600, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:34:09.995+08:00 {bcb5af469f49e61871266631816aaf2e} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 7687.700, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:34:16.009+08:00 {e0d562ada049e61876266631e940a173} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 4447.100, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:34:22.040+08:00 {4833b214a249e6187b2666314c9f7db9} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 5732.300, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:34:28.024+08:00 {cc355279a349e618802666316574e4be} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 6620.200, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:34:34.198+08:00 {2c50a7e9a449e6188926663121e7a07e} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 1727.000, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:34:40.601+08:00 {0cfa2a67a649e6188a26663199e9c43e} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 2878.000, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:34:46.379+08:00 {34c95cbfa749e6188f266631c9451d8c} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 6619.400, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:34:53.239+08:00 {40514258a949e618942666311516d879} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 6500.300, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:35:01.424+08:00 {a802bd3fab49e6189d266631d66cec2e} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 12779.000, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:35:10.078+08:00 {b063723dad49e618a226663185140ef5} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 116033.400, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:35:17.686+08:00 {34fb7909af49e618ab26663194003746} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 5623.500, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:35:22.974+08:00 {5430b644b049e618b026663122f9d6bf} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 5596.000, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:35:28.969+08:00 {bca1fda9b149e618b12666316fe311d5} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 6868.400, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:35:34.963+08:00 {d4b9430fb349e618b6266631eb2d5638} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 5536.900, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:35:40.971+08:00 {284c2375b449e618bb266631ba68c49b} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 9352.100, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:35:46.992+08:00 {88101edcb549e618c0266631754937d9} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 5929.600, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:35:52.968+08:00 {20f37440b749e618c526663183591324} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 5207.100, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:35:59.001+08:00 {b0dee0a7b849e618ca266631d665a505} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 8166.500, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:36:04.973+08:00 {b0a63a0cba49e618cf2666318bc544c5} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 2639.600, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:36:11.007+08:00 {b058c073bb49e618d0266631d922428a} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 3999.100, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:36:16.992+08:00 {141b7fd8bc49e618d92666318847a893} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 3462.900, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:36:23.022+08:00 {6845de3fbe49e618da266631d4823862} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 4375.000, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:36:29.048+08:00 {342f06a7bf49e618e3266631d1389019} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 4782.600, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:36:35.191+08:00 {e4c64915c149e618e82666312040ad4f} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 3375.300, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:36:41.293+08:00 {4c9ef280c249e618ed26663175835eb0} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 4012.700, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:36:47.736+08:00 {2cfb1001c449e6180a276631212141a6} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 2271.700, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:36:53.841+08:00 {bcedcb6cc549e6180b2766310558f850} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 7230.900, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:37:00.001+08:00 {449c10dcc649e6180c276631b882b887} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 3469.500, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:37:10.275+08:00 {dc503a40c949e6180d2766317dea6087} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 7025.600, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:37:22.009+08:00 {9c6b92fbcb49e6180e276631713f1fab} 500 "GET http 192.168.1.199:10010 /enter?user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 7229.000, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:37:58.334+08:00 {a029ea6fd449e6180f2766314f56ae59} 500 "GET http 192.168.1.199:10010 /enter?user_id=1&user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 21308.600, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:38:04.343+08:00 {64b513d7d549e61810276631120977a8} 500 "GET http 192.168.1.199:10010 /enter?user_id=1&user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 4153.500, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:38:09.960+08:00 {6885ea25d749e6181127663157612824} 500 "GET http 192.168.1.199:10010 /enter?user_id=1&user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 3641.300, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:38:15.968+08:00 {c89ca78bd849e61812276631f7a9efaa} 500 "GET http 192.168.1.199:10010 /enter?user_id=1&user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 10217.000, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:38:21.978+08:00 {447135f2d949e61813276631c1f8a800} 500 "GET http 192.168.1.199:10010 /enter?user_id=1&user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 4029.000, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:38:27.979+08:00 {f8c7c857db49e6181427663156bfa65e} 500 "GET http 192.168.1.199:10010 /enter?user_id=1&user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 6559.500, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:38:33.967+08:00 {e8dfb9bcdc49e6181527663195727426} 500 "GET http 192.168.1.199:10010 /enter?user_id=1&user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 5919.400, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:38:39.970+08:00 {70354d22de49e6181627663118ef7f61} 500 "GET http 192.168.1.199:10010 /enter?user_id=1&user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 9796.700, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:38:45.963+08:00 {30a6a187df49e618172766315d8feef0} 500 "GET http 192.168.1.199:10010 /enter?user_id=1&user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 7281.600, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:38:53.124+08:00 {b86b5d31e149e618182766311bfd73c6} 500 "GET http 192.168.1.199:10010 /enter?user_id=1&user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 26151.600, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:38:58.609+08:00 {9c62f06ce249e6181927663169b72e27} 500 "GET http 192.168.1.199:10010 /enter?user_id=1&user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 216318.100, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:39:03.641+08:00 {78902fa5e349e6181a2766311ba559f5} 500 "GET http 192.168.1.199:10010 /enter?user_id=1&user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 6055.000, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:39:08.844+08:00 {502fedd3e449e6181b276631f64aaf59} 500 "GET http 192.168.1.199:10010 /enter?user_id=1&user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 137325.400, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+
+2026-11-09T13:39:13.879+08:00 {986fda07e649e6181c276631ebb0e76c} 500 "GET http 192.168.1.199:10010 /enter?user_id=1&user_name=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6MCwiVXNlcm5hbWUiOiIxIiwiZXhwIjoxNzk0ODA2Njc3fQ.SkRXiGr8g2Agxx2dHf0gFYRpW5WaER3Gg5AIww4K6vA HTTP/1.1" 2671.500, 192.168.1.199, "", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0", 68, "Internal Panic", ""
+Stack:
+1. exception recovered
+   1).  github.com/gorilla/websocket.(*Conn).Close
+        D:/gowork/pkg/mod/github.com/gorilla/websocket@v1.5.3/conn.go:345
+   2).  gate-service/internal/controller/enter.(*ControllerV1).Enter
+        D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:75
+   3).  gate-service/internal/middleware.RateLimit.func1
+        D:/gowork/7max/7max/app/gate-service/internal/middleware/rate_limit.go:24
+2. runtime error: invalid memory address or nil pointer dereference
+

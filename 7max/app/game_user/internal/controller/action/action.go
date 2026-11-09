@@ -102,7 +102,7 @@ func (c *Controller) handleInitRoom(ctx context.Context, req *v1.SendActionReq) 
 	})
 
 	// 创建AI玩家，随机ai人数
-	aiCount := grand.N(0, 3)
+	aiCount := grand.N(0, 1)
 	for i := 0; i < aiCount; i++ {
 		aiName := faker.ChineseName()
 		roomInfo.CreatePlayer(aiName, room.AI)
@@ -129,7 +129,7 @@ func (c *Controller) handleInitRoom(ctx context.Context, req *v1.SendActionReq) 
 	}
 	c.safeSendMessage(ctx, msgData)
 
-	if aiCount >= 3 {
+	if aiCount >= 1 {
 		return
 	}
 
@@ -154,7 +154,7 @@ func (c *Controller) handleInitRoom(ctx context.Context, req *v1.SendActionReq) 
 		defer rmMu.Unlock()
 
 		aiNum := len(roomInfo.Players)
-		for i := 0; i < 4-aiNum; i++ {
+		for i := 0; i < 2-aiNum; i++ {
 			aiName := faker.ChineseName()
 			roomInfo.CreatePlayer(aiName, room.AI)
 		}
@@ -283,7 +283,7 @@ func (c *Controller) handleJoinRoom(ctx context.Context, req *v1.SendActionReq) 
 		return
 	}
 	// 检查房间是否已满
-	if len(roomInfo.Players) >= 4 {
+	if len(roomInfo.Players) >= 2 {
 		g.Log().Errorf(ctx, "用户 %s 房间 %s 已满", req.From, roomID)
 		return
 	}
@@ -462,7 +462,7 @@ func (c *Controller) handlePlay(ctx context.Context, req *v1.SendActionReq) {
 
 	// 启动游戏逻辑（传入上下文，支持取消）
 	//判断人数是否足够
-	if len(roomInfo.Players) < 4 {
+	if len(roomInfo.Players) < 2 {
 		g.Log().Errorf(ctx, "用户 %s 房间人数不足", req.From)
 		return
 	}
@@ -686,7 +686,7 @@ func (c *Controller) handleGetInfo(ctx context.Context, req *v1.SendActionReq) {
 		Status:               status,
 		Type:                 roomType,
 		LastOutCards:         lastOutCards,
-		AllCardsNum:          len(roomInfo.TurnDeck),
+		AllCardsNum:          len(roomInfo.Deck),
 	})
 	if err != nil {
 		g.Log().Errorf(ctx, "用户 %s 序列化房间信息失败: %v", req.From, err)

@@ -1,0 +1,56 @@
+2026-11-09T11:27:35.568+08:00 [INFO] swagger ui is serving at address: http://127.0.0.1:10030/swagger/
+2026-11-09T11:27:35.576+08:00 [INFO] openapi specification is serving at address: http://127.0.0.1:10030/api.json
+
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+| ADDRESS | METHOD |   ROUTE    |                          HANDLER                           |             MIDDLEWARE             |
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+| :10030  | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec      |                                    |
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+| :10030  | GET    | /hello     | user/internal/controller/hello.(*ControllerV1).Hello       | middleware.RateLimit.func1         |
+|         |        |            |                                                            | service.IMiddleware.MiddlewareCORS |
+|         |        |            |                                                            | ghttp.MiddlewareHandlerResponse    |
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+| :10030  | POST   | /login     | user/internal/controller/login.(*ControllerV1).Login       | middleware.RateLimit.func1         |
+|         |        |            |                                                            | service.IMiddleware.MiddlewareCORS |
+|         |        |            |                                                            | ghttp.MiddlewareHandlerResponse    |
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+| :10030  | POST   | /logout    | user/internal/controller/login.(*ControllerV1).Logout      | middleware.RateLimit.func1         |
+|         |        |            |                                                            | service.IMiddleware.MiddlewareCORS |
+|         |        |            |                                                            | ghttp.MiddlewareHandlerResponse    |
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+| :10030  | POST   | /register  | user/internal/controller/register.(*ControllerV1).Register | middleware.RateLimit.func1         |
+|         |        |            |                                                            | service.IMiddleware.MiddlewareCORS |
+|         |        |            |                                                            | ghttp.MiddlewareHandlerResponse    |
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+| :10030  | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI        | HOOK_BEFORE_SERVE                  |
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+
+2026-11-09T11:27:35.610+08:00 [INFO] pid[5540]: http server started listening on [:10030]
+2026-11-09T11:52:00.105+08:00 [INFO] swagger ui is serving at address: http://127.0.0.1:10030/swagger/
+2026-11-09T11:52:00.108+08:00 [INFO] openapi specification is serving at address: http://127.0.0.1:10030/api.json
+2026-11-09T11:52:00.105+08:00 [INFO] pid[3984]: http server started listening on [:10030]
+
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+| ADDRESS | METHOD |   ROUTE    |                          HANDLER                           |             MIDDLEWARE             |
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+| :10030  | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec      |                                    |
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+| :10030  | GET    | /hello     | user/internal/controller/hello.(*ControllerV1).Hello       | middleware.RateLimit.func1         |
+|         |        |            |                                                            | service.IMiddleware.MiddlewareCORS |
+|         |        |            |                                                            | ghttp.MiddlewareHandlerResponse    |
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+| :10030  | POST   | /login     | user/internal/controller/login.(*ControllerV1).Login       | middleware.RateLimit.func1         |
+|         |        |            |                                                            | service.IMiddleware.MiddlewareCORS |
+|         |        |            |                                                            | ghttp.MiddlewareHandlerResponse    |
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+| :10030  | POST   | /logout    | user/internal/controller/login.(*ControllerV1).Logout      | middleware.RateLimit.func1         |
+|         |        |            |                                                            | service.IMiddleware.MiddlewareCORS |
+|         |        |            |                                                            | ghttp.MiddlewareHandlerResponse    |
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+| :10030  | POST   | /register  | user/internal/controller/register.(*ControllerV1).Register | middleware.RateLimit.func1         |
+|         |        |            |                                                            | service.IMiddleware.MiddlewareCORS |
+|         |        |            |                                                            | ghttp.MiddlewareHandlerResponse    |
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+| :10030  | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI        | HOOK_BEFORE_SERVE                  |
+----------|--------|------------|------------------------------------------------------------|-------------------------------------
+

@@ -31,7 +31,7 @@ func init() {
 	actionChan = make(chan *v1.SendActionReq, 100)
 
 	// 创建复用的 gRPC 连接
-	conn := grpcx.Client.MustNewGrpcClientConn("game_user")
+	conn := grpcx.Client.MustNewGrpcClientConn("7max_game_user")
 	actionClient = v1.NewActionClient(conn)
 
 	// 启动异步任务

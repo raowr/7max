@@ -5,6 +5,27 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "gate_service",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceFolder}/7max/app/gate-service/main.go"
+        },
+        {
+            "name": "game_user",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceFolder}/7max/app/game_user/main.go"
+        },
+        {
+            "name": "user",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceFolder}/7max/app/user/main.go"
+        },
+        {
             "name": "7max_game",
             "type": "go",
             "request": "launch",

@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace "com.web.app"
+    namespace "com.web.app7max"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.web.app"
+        applicationId "com.web.app7max"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

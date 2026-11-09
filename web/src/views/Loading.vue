@@ -720,14 +720,8 @@ export default {
     handleLoginButtonClick() {
       const userData = storage.local.get('user');
       
-      if (!userData) {
+      if (!userData || !userData.node || !userData.username || !userData.token) {
         // 如果没有用户信息，弹出登录框
-        this.showLoginModal = true;
-        return;
-      }
-      // 如果有用户信息，尝试连接 websocket
-      const node = userData.node || userData.Node;
-      if (!node) {
         ElMessage.error('用户信息不完整，请重新登录');
         this.showLoginModal = true;
         return;

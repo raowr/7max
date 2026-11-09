@@ -1055,6 +1055,11 @@ func (room *Room) GameLoop(ctx context.Context) {
 				}(player)
 			}
 		}
+		roomJsonStr, err := json.Marshal(room)
+		if err != nil {
+			g.Log().Error(ctx, err)
+		}
+		service.Cache().Set(ctx, consts.RoomInfoPrefix+room.ID, roomJsonStr, 24*time.Hour)
 
 		//发送日志 玩家不出牌
 		log_game.SendLog(&log_gamev1.SendLogReq{
@@ -1134,6 +1139,12 @@ func (room *Room) GameLoop(ctx context.Context) {
 			room.safeSendRoomMessage(msgType, data)
 		}()
 
+		roomJsonStr, err := json.Marshal(room)
+		if err != nil {
+			g.Log().Error(ctx, err)
+		}
+		service.Cache().Set(ctx, consts.RoomInfoPrefix+room.ID, roomJsonStr, 24*time.Hour)
+
 		//发送日志 玩家出牌
 		log_game.SendLog(&log_gamev1.SendLogReq{
 			RoomID:     room.ID,
@@ -1146,6 +1157,9 @@ func (room *Room) GameLoop(ctx context.Context) {
 			OutCardIds: showCards(selectedCards),
 		})
 	}
+
+	//修复资源泄漏：先关闭旧的订阅
+	room.subClientClose()
 
 }
 

@@ -186,7 +186,7 @@ onUnmounted(() => {
 
 const init = async () => {
   try {
-    const bgmUrl = new URL('@/assets/music/yuanshanshaonian.mp3', import.meta.url).href;
+    const bgmUrl = new URL('@/assets/music/qinghuaci.mp3', import.meta.url).href;
     audioManager.preload('bgm', bgmUrl);
     audioManager.playBGM('bgm')
   } catch (error) {

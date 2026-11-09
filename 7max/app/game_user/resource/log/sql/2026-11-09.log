@@ -1,0 +1,15 @@
+2026-11-09T11:39:39.827+08:00 [DEBU] {2430e2955f43e618c83c1a57ac47db0a} [327 ms] [default] [7max] [rows:17 ] SHOW TABLES
+2026-11-09T11:39:39.892+08:00 [DEBU] {18dfe1b15f43e618c93c1a5733fcc23f} [ 53 ms] [default] [7max] [rows:4  ] SHOW FULL COLUMNS FROM `set_game`
+2026-11-09T11:39:39.975+08:00 [DEBU] {cc67d2b65f43e618ca3c1a5708996b65} [ 54 ms] [default] [7max] [rows:2  ] SELECT `id`,`name`,`key`,`value` FROM `set_game`
+2026-11-09T12:12:47.493+08:00 [DEBU] {108a4c4c2e45e618a223532ac1587f91} [785 ms] [default] [7max] [rows:17 ] SHOW TABLES
+2026-11-09T12:12:47.541+08:00 [DEBU] {3c59907b2e45e618a323532a934bf5b4} [ 44 ms] [default] [7max] [rows:4  ] SHOW FULL COLUMNS FROM `set_game`
+2026-11-09T12:12:47.583+08:00 [DEBU] {84f7517e2e45e618a423532a3e70809c} [ 40 ms] [default] [7max] [rows:2  ] SELECT `id`,`name`,`key`,`value` FROM `set_game`
+2026-11-09T12:40:59.540+08:00 [DEBU] {60a96966b846e61883c36d069f112707} [177 ms] [default] [7max] [rows:17 ] SHOW TABLES
+2026-11-09T12:40:59.579+08:00 [DEBU] {e87a6471b846e61884c36d0687af422d} [ 35 ms] [default] [7max] [rows:4  ] SHOW FULL COLUMNS FROM `set_game`
+2026-11-09T12:40:59.613+08:00 [DEBU] {8053ab73b846e61885c36d06b50260f1} [ 31 ms] [default] [7max] [rows:2  ] SELECT `id`,`name`,`key`,`value` FROM `set_game`
+2026-11-09T12:43:51.071+08:00 [DEBU] {68544456e046e6182aaeba3dcc85432f} [181 ms] [default] [7max] [rows:17 ] SHOW TABLES
+2026-11-09T12:43:51.108+08:00 [DEBU] {ac1f7f61e046e6182baeba3db02c93db} [ 32 ms] [default] [7max] [rows:4  ] SHOW FULL COLUMNS FROM `set_game`
+2026-11-09T12:43:51.138+08:00 [DEBU] {0cb88963e046e6182caeba3d2738ef95} [ 28 ms] [default] [7max] [rows:2  ] SELECT `id`,`name`,`key`,`value` FROM `set_game`
+2026-11-09T13:19:38.076+08:00 [DEBU] {b419ab38d448e61896368d2dd6fa7bb7} [199 ms] [default] [7max] [rows:17 ] SHOW TABLES
+2026-11-09T13:19:38.117+08:00 [DEBU] {d079d244d448e61897368d2d7733a573} [ 39 ms] [default] [7max] [rows:4  ] SHOW FULL COLUMNS FROM `set_game`
+2026-11-09T13:19:38.150+08:00 [DEBU] {24c42c47d448e61898368d2d5408fb94} [ 32 ms] [default] [7max] [rows:2  ] SELECT `id`,`name`,`key`,`value` FROM `set_game`

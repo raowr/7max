@@ -1,0 +1,64 @@
+2026-11-09T11:50:48.680+08:00 [INFO] swagger ui is serving at address: http://127.0.0.1:10010/swagger/
+2026-11-09T11:50:48.686+08:00 [INFO] openapi specification is serving at address: http://127.0.0.1:10010/api.json
+2026-11-09T11:50:48.717+08:00 [INFO] pid[5596]: http server started listening on [:10010]
+2026-11-09T11:50:48.729+08:00 [DEBU] service register: &{Head: Deployment: Namespace: Name:7max_gate_service.svc Version: Endpoints:192.168.1.199:10010 Metadata:map[insecure:true protocol:http]}
+
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+|        SERVER         | DOMAIN  | ADDRESS | METHOD |   ROUTE    |                           HANDLER                            |           MIDDLEWARE            |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+| 7max_gate_service.svc | default | :10010  | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec        |                                 |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+| 7max_gate_service.svc | default | :10010  | GET    | /enter     | gate-service/internal/controller/enter.(*ControllerV1).Enter | middleware.RateLimit.func1      |
+|                       |         |         |        |            |                                                              | ghttp.MiddlewareHandlerResponse |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+| 7max_gate_service.svc | default | :10010  | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI          | HOOK_BEFORE_SERVE               |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+
+2026-11-09T11:57:06.889+08:00 [INFO] swagger ui is serving at address: http://127.0.0.1:10010/swagger/
+2026-11-09T11:57:06.890+08:00 [INFO] pid[9548]: http server started listening on [:10010]
+2026-11-09T11:57:06.891+08:00 [INFO] openapi specification is serving at address: http://127.0.0.1:10010/api.json
+2026-11-09T11:57:06.917+08:00 [DEBU] service register: &{Head: Deployment: Namespace: Name:7max_gate_service.svc Version: Endpoints:192.168.1.199:10010 Metadata:map[insecure:true protocol:http]}
+
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+|        SERVER         | DOMAIN  | ADDRESS | METHOD |   ROUTE    |                           HANDLER                            |           MIDDLEWARE            |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+| 7max_gate_service.svc | default | :10010  | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec        |                                 |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+| 7max_gate_service.svc | default | :10010  | GET    | /enter     | gate-service/internal/controller/enter.(*ControllerV1).Enter | middleware.RateLimit.func1      |
+|                       |         |         |        |            |                                                              | ghttp.MiddlewareHandlerResponse |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+| 7max_gate_service.svc | default | :10010  | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI          | HOOK_BEFORE_SERVE               |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+
+2026-11-09T12:01:37.731+08:00 [INFO] pid[19184]: http server started listening on [:10010]
+2026-11-09T12:01:37.731+08:00 [INFO] swagger ui is serving at address: http://127.0.0.1:10010/swagger/
+2026-11-09T12:01:37.741+08:00 [INFO] openapi specification is serving at address: http://127.0.0.1:10010/api.json
+2026-11-09T12:01:37.813+08:00 [DEBU] service register: &{Head: Deployment: Namespace: Name:7max_gate_service.svc Version: Endpoints:192.168.1.199:10010 Metadata:map[insecure:true protocol:http]}
+
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+|        SERVER         | DOMAIN  | ADDRESS | METHOD |   ROUTE    |                           HANDLER                            |           MIDDLEWARE            |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+| 7max_gate_service.svc | default | :10010  | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec        |                                 |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+| 7max_gate_service.svc | default | :10010  | GET    | /enter     | gate-service/internal/controller/enter.(*ControllerV1).Enter | middleware.RateLimit.func1      |
+|                       |         |         |        |            |                                                              | ghttp.MiddlewareHandlerResponse |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+| 7max_gate_service.svc | default | :10010  | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI          | HOOK_BEFORE_SERVE               |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+
+2026-11-09T12:06:43.962+08:00 [INFO] swagger ui is serving at address: http://127.0.0.1:10010/swagger/
+2026-11-09T12:06:43.965+08:00 [INFO] openapi specification is serving at address: http://127.0.0.1:10010/api.json
+2026-11-09T12:06:43.964+08:00 [INFO] pid[7640]: http server started listening on [:10010]
+2026-11-09T12:06:43.998+08:00 [DEBU] service register: &{Head: Deployment: Namespace: Name:7max_gate_service.svc Version: Endpoints:192.168.1.199:10010 Metadata:map[insecure:true protocol:http]}
+
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+|        SERVER         | DOMAIN  | ADDRESS | METHOD |   ROUTE    |                           HANDLER                            |           MIDDLEWARE            |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+| 7max_gate_service.svc | default | :10010  | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec        |                                 |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+| 7max_gate_service.svc | default | :10010  | GET    | /enter     | gate-service/internal/controller/enter.(*ControllerV1).Enter | middleware.RateLimit.func1      |
+|                       |         |         |        |            |                                                              | ghttp.MiddlewareHandlerResponse |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+| 7max_gate_service.svc | default | :10010  | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI          | HOOK_BEFORE_SERVE               |
+------------------------|---------|---------|--------|------------|--------------------------------------------------------------|----------------------------------
+
