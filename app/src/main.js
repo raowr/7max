@@ -44,7 +44,7 @@ function initApp() {
 //     } else {
 //       console.warn('VITE_WS_URL is not defined, using default WebSocket URL')
 //       // 可以在这里设置一个默认的 WebSocket URL
-//       websocket.connect('ws://127.0.0.1:8000/enter')
+//       websocket.connect('wss://127.0.0.1:8000/enter')
 //     }
 //   }, 100)
 }

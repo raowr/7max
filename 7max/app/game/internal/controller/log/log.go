@@ -26,7 +26,7 @@ func GetLogChan() {
 	LogChan = make(chan LogInfo, 100)
 	grpcx.Resolver.Register(etcd.New("127.0.0.1:2379"))
 
-	conn := grpcx.Client.MustNewGrpcClientConn("log-service")
+	conn := grpcx.Client.MustNewGrpcClientConn("7max_log_service")
 	logClient = v1.NewLogGameClient(conn)
 
 	go func() {

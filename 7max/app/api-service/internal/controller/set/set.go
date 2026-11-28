@@ -27,10 +27,10 @@ var (
 func init() {
 	grpcx.Resolver.Register(etcd.New("127.0.0.1:2379"))
 	ctx = gctx.New()
-	conn = grpcx.Client.MustNewGrpcClientConn("game")
+	conn = grpcx.Client.MustNewGrpcClientConn("7max_game")
 	client = setGrpc.NewSetGameClient(conn)
 
 	// GameUser 服务
-	userConn = grpcx.Client.MustNewGrpcClientConn("game_user")
+	userConn = grpcx.Client.MustNewGrpcClientConn("7max_game_user")
 	userClient = setGrpc.NewSetGameClient(userConn)
 }

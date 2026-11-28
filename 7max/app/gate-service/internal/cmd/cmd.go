@@ -44,7 +44,7 @@ var (
 				serverName := g.Cfg().MustGet(ctx, "server.name").String()
 				address := g.Cfg().MustGet(ctx, "gate_service_svc.address").String()
 				if address == "" {
-					address = "127.0.0.1:8010"
+					address = "127.0.0.1:10010"
 				}
 
 				// 正确的 key 格式: /discov/service_name/

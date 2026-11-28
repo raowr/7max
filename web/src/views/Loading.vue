@@ -701,7 +701,7 @@ export default {
           console.log('user_id:', storage.local.get("user_id"))
     // 初始化 WebSocket 配置（全局一次）
           websocket.init({
-            url: `ws://${wsUrl}${wsPart}?user_id=`+storage.local.get("user_id"), // 后端地址
+            url: `wss://${wsUrl}${wsPart}?user_id=`+storage.local.get("user_id"), // 后端地址
             reconnectInterval: 5000, // 5秒重连一次
             heartbeatInterval: 10000 // 20秒一次心跳
           });
@@ -711,7 +711,7 @@ export default {
         } else {
           console.warn('VITE_WS_URL is not defined, using default WebSocket URL')
           // 可以在这里设置一个默认的 WebSocket URL
-          websocket.connect(`ws://${wsUrl}${wsPart}`)
+          websocket.connect(`wss://${wsUrl}${wsPart}`)
         }
       }, 100)
       this.$router.push('/index');
@@ -739,7 +739,7 @@ export default {
         
         // 构建 WebSocket URL
         // node 为纯地址(不含协议和 /enter)，统一加协议和路径
-        const wsUrl = `ws://${node}/enter?user_name=${encodeURIComponent(username)}&token=${encodeURIComponent(token)}`;
+        const wsUrl = `wss://${node}/enter?user_name=${encodeURIComponent(username)}&token=${encodeURIComponent(token)}`;
         
         console.log('尝试连接 WebSocket:', wsUrl);
 

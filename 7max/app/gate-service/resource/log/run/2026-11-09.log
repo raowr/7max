@@ -3385,3 +3385,172 @@ Stack:
 2026-11-09T13:45:35.182+08:00 [INFO] heartbeatCheck: 9.6116ms
 2026-11-09T13:45:35.184+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
 2026-11-09T13:45:35.209+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:45:40.147+08:00 [INFO] heartbeatCheck: 4.9742237s
+2026-11-09T13:45:45.158+08:00 [INFO] heartbeatCheck: 9.9848838s
+2026-11-09T13:45:45.373+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:45:45.388+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:45:50.145+08:00 [INFO] heartbeatCheck: 4.88627s
+2026-11-09T13:45:55.145+08:00 [INFO] heartbeatCheck: 9.8861275s
+2026-11-09T13:45:55.418+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:45:55.421+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:46:00.146+08:00 [INFO] heartbeatCheck: 4.7313473s
+2026-11-09T13:46:00.410+08:00 [INFO] 用户 1 接收消息: {"type":"initRoom","data":"","name":""}（类型: 1）
+2026-11-09T13:46:00.411+08:00 [INFO] 执行操作异步任务: type:"initRoom"  from:"1"
+2026-11-09T13:46:00.425+08:00 [INFO] 用户 1 发送消息: {"type":"initRoom","data":"[{\"ID\":0,\"Name\":\"1\",\"RoomID\":\"WN0MG0\",\"Type\":0,\"CardNum\":5,\"Point\":370,\"UserId\":\"1\",\"RoomType\":1,\"InPoint\":0}]","from":"1"}
+2026-11-09T13:46:02.427+08:00 [INFO] 用户 1 发送消息: {"type":"initRoom","data":"[{\"ID\":0,\"Name\":\"1\",\"RoomID\":\"WN0MG0\",\"Type\":0,\"CardNum\":5,\"Point\":370,\"UserId\":\"1\",\"RoomType\":1,\"InPoint\":0},{\"ID\":1,\"Name\":\"暴浩然\",\"RoomID\":\"WN0MG0\",\"Type\":1,\"CardNum\":5,\"Point\":0,\"UserId\":\"\",\"RoomType\":1,\"InPoint\":0}]","from":"1"}
+2026-11-09T13:46:03.494+08:00 [INFO] 用户 1 接收消息: {"type":"leaveRoom","data":"","name":""}（类型: 1）
+2026-11-09T13:46:03.496+08:00 [INFO] 执行操作异步任务: type:"leaveRoom"  from:"1"
+2026-11-09T13:46:03.507+08:00 [INFO] 用户 1 接收消息: {"type":"getInfo","data":"","name":""}（类型: 1）
+2026-11-09T13:46:03.507+08:00 [INFO] 执行操作异步任务: type:"getInfo"  from:"1"
+2026-11-09T13:46:04.024+08:00 [INFO] 用户 1 接收消息: {"type":"getInfo","data":"","name":""}（类型: 1）
+2026-11-09T13:46:04.027+08:00 [INFO] 执行操作异步任务: type:"getInfo"  from:"1"
+2026-11-09T13:46:04.643+08:00 [INFO] 用户 1 接收消息: {"type":"getInfo","data":"","name":""}（类型: 1）
+2026-11-09T13:46:04.645+08:00 [INFO] 执行操作异步任务: type:"getInfo"  from:"1"
+2026-11-09T13:46:05.013+08:00 [INFO] 用户 1 接收消息: {"type":"getInfo","data":"","name":""}（类型: 1）
+2026-11-09T13:46:05.020+08:00 [INFO] 执行操作异步任务: type:"getInfo"  from:"1"
+2026-11-09T13:46:05.153+08:00 [INFO] heartbeatCheck: 149.09ms
+2026-11-09T13:46:05.510+08:00 [INFO] 用户 1 接收消息: {"type":"getInfo","data":"","name":""}（类型: 1）
+2026-11-09T13:46:05.511+08:00 [INFO] 执行操作异步任务: type:"getInfo"  from:"1"
+2026-11-09T13:46:06.023+08:00 [INFO] 用户 1 接收消息: {"type":"getInfo","data":"","name":""}（类型: 1）
+2026-11-09T13:46:06.023+08:00 [INFO] 执行操作异步任务: type:"getInfo"  from:"1"
+2026-11-09T13:46:10.146+08:00 [INFO] heartbeatCheck: 4.125999s
+2026-11-09T13:46:12.449+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:46:12.451+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:46:15.145+08:00 [INFO] heartbeatCheck: 2.6972589s
+2026-11-09T13:46:20.145+08:00 [INFO] heartbeatCheck: 7.6971279s
+2026-11-09T13:46:22.513+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:46:22.515+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:46:25.145+08:00 [INFO] heartbeatCheck: 2.6386063s
+2026-11-09T13:46:30.225+08:00 [INFO] heartbeatCheck: 7.7183734s
+2026-11-09T13:46:32.538+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:46:32.540+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:46:35.145+08:00 [INFO] heartbeatCheck: 2.6107165s
+2026-11-09T13:46:40.145+08:00 [INFO] heartbeatCheck: 7.6105657s
+2026-11-09T13:46:42.563+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:46:42.567+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:46:45.145+08:00 [INFO] heartbeatCheck: 2.5875786s
+2026-11-09T13:46:50.145+08:00 [INFO] heartbeatCheck: 7.5873072s
+2026-11-09T13:46:52.593+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:46:52.596+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:46:55.145+08:00 [INFO] heartbeatCheck: 2.5630256s
+2026-11-09T13:47:00.150+08:00 [INFO] heartbeatCheck: 7.5681159s
+2026-11-09T13:47:02.643+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:47:02.646+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:47:05.152+08:00 [INFO] heartbeatCheck: 2.5449688s
+2026-11-09T13:47:10.147+08:00 [INFO] heartbeatCheck: 7.5402824s
+2026-11-09T13:47:12.684+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:47:12.687+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:47:15.145+08:00 [INFO] heartbeatCheck: 2.4654776s
+2026-11-09T13:47:20.145+08:00 [INFO] heartbeatCheck: 7.4653122s
+2026-11-09T13:47:22.717+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:47:22.720+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:47:25.145+08:00 [INFO] heartbeatCheck: 2.4352145s
+2026-11-09T13:47:30.145+08:00 [INFO] heartbeatCheck: 7.4349083s
+2026-11-09T13:47:32.742+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:47:32.743+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:47:35.224+08:00 [INFO] heartbeatCheck: 2.4907845s
+2026-11-09T13:47:40.145+08:00 [INFO] heartbeatCheck: 7.4121921s
+2026-11-09T13:47:42.770+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:47:42.772+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:47:45.145+08:00 [INFO] heartbeatCheck: 2.385728s
+2026-11-09T13:47:50.145+08:00 [INFO] heartbeatCheck: 7.3853052s
+2026-11-09T13:47:52.794+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:47:52.796+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:47:55.146+08:00 [INFO] heartbeatCheck: 2.357709s
+2026-11-09T13:48:00.145+08:00 [INFO] heartbeatCheck: 7.357107s
+2026-11-09T13:48:02.814+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:48:02.817+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:48:05.145+08:00 [INFO] heartbeatCheck: 2.3393509s
+2026-11-09T13:48:10.145+08:00 [INFO] heartbeatCheck: 7.3392785s
+2026-11-09T13:48:12.845+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:48:12.849+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:48:15.145+08:00 [INFO] heartbeatCheck: 2.3046103s
+2026-11-09T13:48:20.145+08:00 [INFO] heartbeatCheck: 7.3046417s
+2026-11-09T13:48:22.875+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:48:22.878+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:48:25.145+08:00 [INFO] heartbeatCheck: 2.2760087s
+2026-11-09T13:48:30.145+08:00 [INFO] heartbeatCheck: 7.2756947s
+2026-11-09T13:48:32.915+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:48:32.919+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:48:35.145+08:00 [INFO] heartbeatCheck: 2.2464793s
+2026-11-09T13:48:40.145+08:00 [INFO] heartbeatCheck: 7.2461627s
+2026-11-09T13:48:42.942+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:48:42.944+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:48:45.145+08:00 [INFO] heartbeatCheck: 2.2066873s
+2026-11-09T13:48:50.145+08:00 [INFO] heartbeatCheck: 7.2065807s
+2026-11-09T13:48:52.969+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:48:52.980+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:48:55.145+08:00 [INFO] heartbeatCheck: 2.1889568s
+2026-11-09T13:49:00.145+08:00 [INFO] heartbeatCheck: 7.1885805s
+2026-11-09T13:49:03.005+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:49:03.008+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:49:05.145+08:00 [INFO] heartbeatCheck: 2.1460499s
+2026-11-09T13:49:10.145+08:00 [INFO] heartbeatCheck: 7.1458125s
+2026-11-09T13:49:13.037+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:49:13.040+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:49:15.145+08:00 [INFO] heartbeatCheck: 2.112797s
+2026-11-09T13:49:20.145+08:00 [INFO] heartbeatCheck: 7.1132304s
+2026-11-09T13:49:23.063+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:49:23.065+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:49:25.146+08:00 [INFO] heartbeatCheck: 2.0847855s
+2026-11-09T13:49:30.145+08:00 [INFO] heartbeatCheck: 7.0842975s
+2026-11-09T13:49:33.087+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:49:33.094+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:49:35.145+08:00 [INFO] heartbeatCheck: 2.06597s
+2026-11-09T13:49:40.145+08:00 [INFO] heartbeatCheck: 7.0663297s
+2026-11-09T13:49:43.131+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:49:43.135+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:49:45.145+08:00 [INFO] heartbeatCheck: 2.018542s
+2026-11-09T13:49:50.145+08:00 [INFO] heartbeatCheck: 7.0184796s
+2026-11-09T13:49:53.156+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:49:53.160+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:49:55.145+08:00 [INFO] heartbeatCheck: 1.9938685s
+2026-11-09T13:50:00.145+08:00 [INFO] heartbeatCheck: 6.9935374s
+2026-11-09T13:50:03.197+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:50:03.200+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:50:05.145+08:00 [INFO] heartbeatCheck: 1.9647246s
+2026-11-09T13:50:10.145+08:00 [INFO] heartbeatCheck: 6.9647417s
+2026-11-09T13:50:13.226+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:50:13.230+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:50:15.146+08:00 [INFO] heartbeatCheck: 1.9277107s
+2026-11-09T13:50:20.145+08:00 [INFO] heartbeatCheck: 6.9271118s
+2026-11-09T13:50:23.254+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:50:23.258+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:50:25.146+08:00 [INFO] heartbeatCheck: 1.895243s
+2026-11-09T13:50:30.145+08:00 [INFO] heartbeatCheck: 6.8945729s
+2026-11-09T13:50:33.278+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:50:33.281+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:50:35.145+08:00 [INFO] heartbeatCheck: 1.8743763s
+2026-11-09T13:50:40.145+08:00 [INFO] heartbeatCheck: 6.8743403s
+2026-11-09T13:50:43.303+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:50:43.306+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:50:45.146+08:00 [INFO] heartbeatCheck: 1.8490041s
+2026-11-09T13:50:50.145+08:00 [INFO] heartbeatCheck: 6.8482689s
+2026-11-09T13:50:53.436+08:00 [INFO] 用户 1 接收消息: {"type":"heartbeat","data":"ping"}（类型: 1）
+2026-11-09T13:50:53.459+08:00 [INFO] 用户 1 发送消息: {"type":"heartbeat","data":"pong","from":"1"}
+2026-11-09T13:50:55.145+08:00 [INFO] heartbeatCheck: 1.7816555s
+2026-11-09T13:50:58.695+08:00 [ERRO] Casbin Watcher 接收消息错误: Redis PubSub Receive failed: read tcp 127.0.0.1:53384->127.0.0.1:6379: wsarecv: An existing connection was forcibly closed by the remote host. 
+Stack:
+1.  gate-service/internal/controller/enter.(*Client).writeLoop
+    D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:269
+
+2026-11-09T13:50:58.701+08:00 [INFO] 用户 1 writeLoop退出
+2026-11-09T13:51:00.145+08:00 [INFO] heartbeatCheck: 6.7813116s
+2026-11-09T13:51:03.521+08:00 [ERRO] Redis Client Do failed with arguments "[Get 7max:playtime:1:2026-11-09]": write tcp 127.0.0.1:54573->127.0.0.1:6379: wsasend: An existing connection was forcibly closed by the remote host. 
+Stack:
+1.  github.com/tiger1103/gfast-cache/cache.(*GfCache).Get
+    D:/gowork/pkg/mod/github.com/tiger1103/gfast-cache@v1.0.12/cache/cache.go:168
+2.  gate-service/internal/controller/health.AddPlayTimeForUser
+    D:/gowork/7max/7max/app/gate-service/internal/controller/health/oline_time.go:24
+3.  gate-service/internal/controller/enter.(*Client).readLoop
+    D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:168
+
+2026-11-09T13:51:04.061+08:00 [ERRO] Redis Client Do failed with arguments "[Set 7max:playtime:1:2026-11-09 1 PX 172800000]": dial tcp 127.0.0.1:6379: connectex: No connection could be made because the target machine actively refused it. 
+Stack:
+1.  github.com/tiger1103/gfast-cache/cache.(*GfCache).Set
+    D:/gowork/pkg/mod/github.com/tiger1103/gfast-cache@v1.0.12/cache/cache.go:146
+2.  gate-service/internal/controller/health.AddPlayTimeForUser
+    D:/gowork/7max/7max/app/gate-service/internal/controller/health/oline_time.go:27
+3.  gate-service/internal/controller/enter.(*Client).readLoop
+    D:/gowork/7max/7max/app/gate-service/internal/controller/enter/enter_v1_enter.go:168
+

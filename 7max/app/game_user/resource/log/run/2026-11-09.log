@@ -28952,3 +28952,29 @@ Stack:
 2026-11-09T13:45:26.173+08:00 [INFO] {8c185bb63c4ae6182a27663160b36163} 用户 1 玩家不在房间内
 2026-11-09T13:45:26.672+08:00 [INFO] {487a10d43c4ae6182e2766310f986142} 用户 1 玩家不在房间内
 2026-11-09T13:45:27.172+08:00 [INFO] {fca3e2f13c4ae6183227663161c6f448} 用户 1 玩家不在房间内
+2026-11-09T13:45:27.674+08:00 [INFO] {e07fc80f3d4ae61836276631452fba8a} 用户 1 玩家不在房间内
+2026-11-09T13:46:00.416+08:00 [INFO] {202c35af444ae618462766310fe449dd} 用户 1 玩家不在房间内
+2026-11-09T13:46:00.418+08:00 [INFO] {202c35af444ae618462766310fe449dd} 用户 1 玩家不在房间内
+2026-11-09T13:46:00.421+08:00 [INFO] 执行日志异步任务: RoomID:"WN0MG0" Type:1 UserID:"1" Point:370 Action:"initRoom"
+2026-11-09T13:46:00.425+08:00 [INFO] 用户 1 开始延迟添加AI到房间 WN0MG0
+2026-11-09T13:46:02.421+08:00 [ERRO] {a411d0af444ae6189d388d2d4120a002} context deadline exceeded 
+Stack:
+1.  game_user/internal/controller/log_game.sendLogToService
+    D:/gowork/7max/7max/app/game_user/internal/controller/log_game/log_game.go:85
+2.  game_user/internal/controller/log_game.processLogChan
+    D:/gowork/7max/7max/app/game_user/internal/controller/log_game/log_game.go:59
+
+2026-11-09T13:46:03.503+08:00 [INFO] 执行日志异步任务: RoomID:"WN0MG0" Type:1 UserID:"1" Point:370 Action:"leaveRoom"
+2026-11-09T13:46:03.619+08:00 [INFO] {00a5dc67454ae6184e276631ad5c18e6} 用户 1 玩家不在房间内
+2026-11-09T13:46:04.032+08:00 [INFO] {d8babb86454ae61852276631f56460d3} 用户 1 玩家不在房间内
+2026-11-09T13:46:04.652+08:00 [INFO] {ac2698ab454ae618562766318228966b} 用户 1 玩家不在房间内
+2026-11-09T13:46:05.024+08:00 [INFO] {6cef2ac2454ae6185a27663146f79281} 用户 1 玩家不在房间内
+2026-11-09T13:46:05.503+08:00 [ERRO] {6cb47f67454ae618a0388d2d49cdfa18} context deadline exceeded 
+Stack:
+1.  game_user/internal/controller/log_game.sendLogToService
+    D:/gowork/7max/7max/app/game_user/internal/controller/log_game/log_game.go:85
+2.  game_user/internal/controller/log_game.processLogChan
+    D:/gowork/7max/7max/app/game_user/internal/controller/log_game/log_game.go:59
+
+2026-11-09T13:46:05.514+08:00 [INFO] {589346df454ae6185e276631697c8a9a} 用户 1 玩家不在房间内
+2026-11-09T13:46:06.025+08:00 [INFO] {b487c3fd454ae61862276631ce5be86c} 用户 1 玩家不在房间内

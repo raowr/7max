@@ -37,7 +37,7 @@ func init() {
 	LogChan = make(chan *v1.SendLogReq, 100)
 
 	// 创建复用的 gRPC 连接
-	conn := grpcx.Client.MustNewGrpcClientConn("log-service")
+	conn := grpcx.Client.MustNewGrpcClientConn("7max_log_service")
 	logClient = v1.NewLogGameClient(conn)
 
 	// 启动异步任务
