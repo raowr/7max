@@ -129,7 +129,7 @@ func (c *ControllerV1) Enter(ctx context.Context, req *v1.EnterReq) (res *v1.Ent
 
 	g.Log().Infof(ctx, "用户 %s 连接成功", userName)
 	// 标记玩家在线：好友房掉线重连恢复依据，跨进程通过 redis 传递给 game_user
-	service.Cache().Set(ctx, consts.OnlinePrefix+userName, "1", 24*time.Hour)
+	service.Cache().Set(ctx, consts.OnlinePrefix+userName, "1", 90*time.Second)
 
 	// 启动协程（增加退出日志）
 	go client.readLoop(connCtx)
@@ -165,6 +165,8 @@ func (c *Client) readLoop(ctx context.Context) {
 
 		// 只要成功接收到消息，无论后续处理是否成功，都更新心跳
 		c.heartbeat = time.Now()
+		// 心跳续期：有消息活动即刷新在线 key TTL；gate-service 崩溃时无人续期，key 自然过期兜底
+		service.Cache().Set(ctx, consts.OnlinePrefix+c.userName, "1", 90*time.Second)
 
 		// 增加用户在线时长
 		if isTip, hour := health.AddPlayTimeForUser(ctx, c.userName, 1); isTip {
