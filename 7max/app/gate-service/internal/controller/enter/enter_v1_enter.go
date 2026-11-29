@@ -128,6 +128,8 @@ func (c *ControllerV1) Enter(ctx context.Context, req *v1.EnterReq) (res *v1.Ent
 	clientsMu.Unlock()
 
 	g.Log().Infof(ctx, "用户 %s 连接成功", userName)
+	// 标记玩家在线：好友房掉线重连恢复依据，跨进程通过 redis 传递给 game_user
+	service.Cache().Set(ctx, consts.OnlinePrefix+userName, "1", 24*time.Hour)
 
 	// 启动协程（增加退出日志）
 	go client.readLoop(connCtx)
@@ -387,4 +389,7 @@ func (c *Client) closeConnection(reason string) {
 		g.Log().Infof(logCtx, "用户 %s 删除客户端失败", c.userName)
 	}
 	clientsMu.Unlock()
+
+	// 标记玩家离线：好友房本局结束后清理依据（不立即清理，当前局正常结算）
+	service.Cache().Remove(logCtx, consts.OnlinePrefix+c.userName)
 }

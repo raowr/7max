@@ -70,6 +70,9 @@ func init() {
 	}
 	rmMu.Unlock()
 
+	// 注入好友房游戏结束清理离线玩家的回调（避免 room 包反向依赖 enter 包）
+	rm.OfflineCleanup = cleanupOfflinePlayers
+
 	clientCache = gcache.New()
 
 	// 先尝试简体中文

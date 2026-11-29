@@ -63,39 +63,41 @@ type Player struct {
 	Point       int64            //积分，总积分
 	UserName    string           //用户名
 	InPoint     int64            //游戏中积分
-
+	Online      bool             //是否在线（仅好友房用于掉线清理）
 }
 
 // 房间结构体
 type Room struct {
-	ID           string
-	Players      []*Player
-	Deck         []Card
-	Landlord     *Player
-	Current      int
-	LastCards    []Card
-	LastPH       int
-	Turn         int
-	IsPlaying    bool
-	Rgtimer      *gtimer.Timer `json:"-"` // 忽略
-	OutStarTime  int
-	passCount    int
-	NextPlayerID int
-	Status       int
-	mutex        sync.RWMutex `json:"-"` // 忽略
-	Type         int
-	subConn      gredis.Conn            `json:"-"` // 忽略
-	subClient    *gredis.Redis          `json:"-"` // 忽略
-	pubClient    *gredis.Redis          `json:"-"` // 忽略
-	MsgQueue     chan *v1.SendActionReq `json:"-"` // 忽略
-	MsgCancel    context.CancelFunc     `json:"-"` // 忽略 ← 核心问题
-	TurnDeck     []Card                 //当前牌组
+	ID             string
+	Players        []*Player
+	Deck           []Card
+	Landlord       *Player
+	Current        int
+	LastCards      []Card
+	LastPH         int
+	Turn           int
+	IsPlaying      bool
+	Rgtimer        *gtimer.Timer `json:"-"` // 忽略
+	OutStarTime    int
+	passCount      int
+	NextPlayerID   int
+	Status         int
+	mutex          sync.RWMutex `json:"-"` // 忽略
+	Type           int
+	subConn        gredis.Conn            `json:"-"` // 忽略
+	subClient      *gredis.Redis          `json:"-"` // 忽略
+	pubClient      *gredis.Redis          `json:"-"` // 忽略
+	MsgQueue       chan *v1.SendActionReq `json:"-"` // 忽略
+	MsgCancel      context.CancelFunc     `json:"-"` // 忽略 ← 核心问题
+	TurnDeck       []Card                 //当前牌组
+	OfflineCleanup func(*Room)            `json:"-"` //游戏结束清理离线玩家回调（仅好友房，由 enter 包注入）
 }
 
 // 房间管理器
 type RoomManager struct {
-	Rooms      map[string]*Room
-	PlayerList map[string]*Player
+	Rooms          map[string]*Room
+	PlayerList     map[string]*Player
+	OfflineCleanup func(*Room) //游戏结束清理离线玩家回调（仅好友房，由 enter 包注入）
 }
 
 // 对子查找类型

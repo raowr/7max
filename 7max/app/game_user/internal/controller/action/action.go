@@ -763,3 +763,98 @@ func (c *Controller) encodeMessage(ctx context.Context, msg *v1.SendActionReq) [
 	}
 	return msgBytes
 }
+
+// cleanupOfflinePlayers 好友房一局结算完成后清理掉线的人类玩家，防止房主重开导致离线玩家持续被扣分。
+// 在线状态以 redis 的 online:{userName} key 为准（gate-service 连接建立写入、断开删除），
+// 不依赖 roomInfo.Players 里的 Online 字段——后者会被 GameLoop 结束时的内存副本覆盖。
+func cleanupOfflinePlayers(r *room.Room) {
+	if r == nil || r.Type != 2 {
+		return
+	}
+	rmMu.Lock()
+	defer rmMu.Unlock()
+	logCtx := context.Background()
+
+	// 从缓存读取最新房间信息
+	roomBytes := service.Cache().Get(logCtx, consts.RoomInfoPrefix+r.ID).Bytes()
+	if roomBytes == nil {
+		return
+	}
+	var roomInfo room.Room
+	if err := json.Unmarshal(roomBytes, &roomInfo); err != nil {
+		g.Log().Errorf(logCtx, "好友房清理离线玩家 房间 %s 反序列化失败: %v", r.ID, err)
+		return
+	}
+
+	remaining := make([]*room.Player, 0, len(roomInfo.Players))
+	cleaned := false
+	for _, p := range roomInfo.Players {
+		offline := false
+		if p.Type == room.Human {
+			onlineVal := service.Cache().Get(logCtx, consts.OnlinePrefix+p.UserName).Bytes()
+			offline = len(onlineVal) == 0
+		}
+		if offline {
+			removePlayerFromRoom(p)
+			cleaned = true
+			continue
+		}
+		remaining = append(remaining, p)
+	}
+	if !cleaned {
+		return
+	}
+
+	// 重排剩余玩家 ID（房主掉线则由首位剩余玩家接任房主）
+	for i, p := range remaining {
+		p.ID = i
+	}
+	roomInfo.Players = remaining
+	roomInfo.NextPlayerID = len(remaining)
+
+	// 同步内存与缓存
+	rm.Rooms[roomInfo.ID] = &roomInfo
+	rJson, err := json.Marshal(&roomInfo)
+	if err != nil {
+		g.Log().Errorf(logCtx, "好友房清理离线玩家 房间 %s 序列化失败: %v", roomInfo.ID, err)
+		return
+	}
+	service.Cache().Set(logCtx, consts.RoomInfoPrefix+roomInfo.ID, rJson, 24*time.Hour)
+
+	// 房间无人则销毁
+	if len(remaining) == 0 {
+		delete(rm.Rooms, roomInfo.ID)
+		service.Cache().Remove(logCtx, consts.RoomInfoPrefix+roomInfo.ID)
+		return
+	}
+
+	// 通知剩余在线玩家刷新玩家列表
+	playerDTOs := getPlayers(&roomInfo)
+	for _, p := range remaining {
+		if p.Type == room.AI {
+			continue
+		}
+		msg := &v1.SendActionReq{
+			Type: consts.JoinRoom,
+			Data: gconv.String(playerDTOs),
+			From: p.UserName,
+		}
+		msgBytes, err := gjson.Encode(msg)
+		if err != nil {
+			g.Log().Errorf(logCtx, "用户 %s 消息编码失败: %v", p.UserName, err)
+			continue
+		}
+		if _, err := g.Redis().Publish(logCtx, consts.PlayerMsgPrefix+p.UserName, msgBytes); err != nil {
+			g.Log().Errorf(logCtx, "用户 %s 发送消息失败: %v", p.UserName, err)
+		}
+	}
+}
+
+// removePlayerFromRoom 从全局玩家表移除单个玩家并清除其缓存
+func removePlayerFromRoom(player *room.Player) {
+	if player == nil {
+		return
+	}
+	delete(rm.PlayerList, player.UserName)
+	service.Cache().Remove(context.Background(), consts.PlayerInfoPrefix+player.UserName)
+}

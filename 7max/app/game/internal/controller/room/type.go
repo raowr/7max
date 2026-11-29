@@ -62,34 +62,37 @@ type Player struct {
 	UserId      string           //用户id
 	MsgChan     chan RoomMsg     // 玩家消息通道
 	InPoint     int64            //游戏中积分
+	Online      bool             //是否在线（仅好友房用于掉线清理）
 }
 
 // 房间结构体
 type Room struct {
-	ID           string
-	Players      []*Player
-	Deck         []Card
-	Landlord     *Player
-	Farmers      []*Player
-	Current      int    // 当前出牌玩家索引
-	LastCards    []Card // 上一手牌
-	LastPH       int    //上一手牌型
-	Turn         int    // 轮次
-	IsPlaying    bool   // 房间是否正在游戏中
-	Rgtimer      *gtimer.Timer
-	OutStarTime  int          //出牌开始时间
-	passCount    int          //不出次数
-	NextPlayerID int          //下一位出牌玩家
-	Status       int          //房间状态 0 未开始 1 游戏中 2 结算中
-	mutex        sync.RWMutex // 新增：保护 conn 等字段的并发访问
-	Type         int          //房间类型 1比赛房，2好友房
-	TurnDeck     []Card       //当前牌组
+	ID             string
+	Players        []*Player
+	Deck           []Card
+	Landlord       *Player
+	Farmers        []*Player
+	Current        int    // 当前出牌玩家索引
+	LastCards      []Card // 上一手牌
+	LastPH         int    //上一手牌型
+	Turn           int    // 轮次
+	IsPlaying      bool   // 房间是否正在游戏中
+	Rgtimer        *gtimer.Timer
+	OutStarTime    int          //出牌开始时间
+	passCount      int          //不出次数
+	NextPlayerID   int          //下一位出牌玩家
+	Status         int          //房间状态 0 未开始 1 游戏中 2 结算中
+	mutex          sync.RWMutex // 新增：保护 conn 等字段的并发访问
+	Type           int          //房间类型 1比赛房，2好友房
+	TurnDeck       []Card       //当前牌组
+	OfflineCleanup func(*Room)  //游戏结束清理离线玩家回调（仅好友房，由 enter 包注入）
 }
 
 // 房间管理器
 type RoomManager struct {
-	Rooms      map[string]*Room
-	PlayerList map[string]*Player
+	Rooms          map[string]*Room
+	PlayerList     map[string]*Player
+	OfflineCleanup func(*Room) //游戏结束清理离线玩家回调（仅好友房，由 enter 包注入）
 }
 
 // 对子查找类型

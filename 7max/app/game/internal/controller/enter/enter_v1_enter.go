@@ -71,6 +71,12 @@ func (c *ControllerV1) Enter(ctx context.Context, req *v1.EnterReq) (res *v1.Ent
 
 	client := NewClient(ws, userID, 0)
 	g.Log().Infof(ctx, "用户 %s 连接成功", userID)
+	// 连接建立即标记在线：好友房掉线后重连，恢复在线状态，避免本局结束被误清理
+	rmMu.Lock()
+	if p, ok := rm.PlayerList[userID]; ok {
+		p.Online = true
+	}
+	rmMu.Unlock()
 
 	// 启动协程（增加退出日志）
 	go client.readLoop()
@@ -345,6 +351,22 @@ func (c *Client) handleJoinRoom(data string) {
 		humanPlayer.Name = playerName + gconv.String(humanPlayer.ID)
 		rm.PlayerList[humanPlayer.UserId] = humanPlayer // 关联用户与玩家
 		// rm.JoinRoom(humanPlayer, roomID)
+	} else {
+		// 重连：找回已有玩家，恢复在线状态、客户端 pid 与消息通道，
+		// 避免掉线后被判为离线清理、以及重连后无法出牌。
+		for _, p := range roomInfo.Players {
+			if p.UserId == c.userID {
+				humanPlayer = p
+				break
+			}
+		}
+		if humanPlayer != nil {
+			c.pid = humanPlayer.ID
+			humanPlayer.Online = true
+			if humanPlayer.MsgChan == nil {
+				humanPlayer.MsgChan = make(chan room.RoomMsg, 100)
+			}
+		}
 	}
 
 	c.safeSendToRoomChan(roomInfo)

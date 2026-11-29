@@ -132,6 +132,12 @@ func (c *ControllerV1) Enter(ctx context.Context, req *v1.EnterReq) (res *v1.Ent
 	clientsMu.Unlock()
 
 	g.Log().Infof(ctx, "用户 %s 连接成功", userName)
+	// 连接建立即标记在线：好友房掉线后重连，恢复在线状态，避免本局结束被误清理
+	rmMu.Lock()
+	if p, ok := rm.PlayerList[userName]; ok {
+		p.Online = true
+	}
+	rmMu.Unlock()
 
 	// 启动协程（增加退出日志）
 	go client.readLoop(connCtx)
@@ -241,7 +247,7 @@ func (c *Client) handleInitRoom(ctx context.Context) {
 	})
 
 	// 创建AI玩家，随机ai人数
-	aiCount := grand.N(0, 3)
+	aiCount := grand.N(0, 1)
 	for i := 0; i < aiCount; i++ {
 		// aiName := fake.Name()
 		aiName := faker.ChineseName()
@@ -268,7 +274,7 @@ func (c *Client) handleInitRoom(ctx context.Context) {
 		From: c.userName,
 	}
 	c.safeSendMessage(ctx, msgData)
-	if aiCount >= 3 {
+	if aiCount >= 1 {
 		return
 	}
 	// 延迟添加额外AI（带上下文超时，避免协程泄漏）
@@ -282,7 +288,7 @@ func (c *Client) handleInitRoom(ctx context.Context) {
 		rmMu.Lock()
 		defer rmMu.Unlock()
 		aiNum := len(roomInfo.Players)
-		for i := 0; i < 4-aiNum; i++ {
+		for i := 0; i < 2-aiNum; i++ {
 			// aiName := fake.Name()
 			aiName := faker.ChineseName()
 			roomInfo.CreatePlayer(aiName, room.AI)
@@ -403,7 +409,7 @@ func (c *Client) handleJoinRoom(ctx context.Context, data string) {
 		return
 	}
 	// 检查房间是否已满
-	if len(roomInfo.Players) >= 4 {
+	if len(roomInfo.Players) >= 2 {
 		g.Log().Errorf(ctx, "用户 %s 房间 %s 已满", c.userName, roomID)
 		return
 	}
@@ -440,6 +446,12 @@ func (c *Client) handleJoinRoom(ctx context.Context, data string) {
 		// rm.JoinRoom(humanPlayer, roomID)
 	} else {
 		humanPlayer = existingPlayer
+		c.pid = humanPlayer.ID
+		humanPlayer.Online = true
+		// 同步内存中的玩家在线状态，避免本局结束被误清理
+		if p, ok := rm.PlayerList[c.userName]; ok {
+			p.Online = true
+		}
 	}
 
 	//记录玩家所在的房间
@@ -583,7 +595,7 @@ func (c *Client) handlePlay(ctx context.Context) {
 
 	// 启动游戏逻辑（传入上下文，支持取消）
 	//判断人数是否足够
-	if len(roomInfo.Players) < 4 {
+	if len(roomInfo.Players) < 2 {
 		g.Log().Errorf(ctx, "用户 %s 房间人数不足", c.userName)
 		return
 	}
@@ -753,7 +765,7 @@ func (c *Client) handleGetInfo(ctx context.Context) {
 	}
 
 	// 上一位出牌玩家
-	lastPid := (current - 1 + 4) % 4
+	lastPid := (current - 1 + 2) % 2
 
 	// 创建一个临时结构体，只包含可序列化的字段
 	playerDTOs := getPlayers(roomInfo)
@@ -935,6 +947,24 @@ func (c *Client) closeConnection(reason string) {
 	logCtx := context.Background()
 	g.Log().Infof(logCtx, "用户 %s 关闭连接，原因: %s", c.userName, reason)
 
+	// 标记玩家离线并同步到缓存（仅好友房游戏结束清理使用，AI/比赛房无副作用）
+	if p, ok := rm.PlayerList[c.userName]; ok && p.RoomID != "" {
+		p.Online = false
+		if roomBytes := service.Cache().Get(logCtx, consts.RoomInfoPrefix+p.RoomID).Bytes(); roomBytes != nil {
+			var r room.Room
+			if json.Unmarshal(roomBytes, &r) == nil {
+				for _, rp := range r.Players {
+					if rp.UserName == c.userName {
+						rp.Online = false
+					}
+				}
+				if rJson, err := json.Marshal(&r); err == nil {
+					service.Cache().Set(logCtx, consts.RoomInfoPrefix+r.ID, rJson, 24*time.Hour)
+				}
+			}
+		}
+	}
+
 	// 先取消上下文
 	if c.cancel != nil {
 		c.cancel()
@@ -993,6 +1023,102 @@ func (c *Client) getPlayerAndRoomInfo(ctx context.Context) (*room.Player, *room.
 		return nil, nil
 	}
 	return playerInfo, &roomInfo
+}
+
+// cleanupOfflinePlayers 好友房一局结算完成后清理掉线的人类玩家，防止房主重开导致离线玩家持续被扣分。
+// 以 rm.PlayerList 的在线状态为准：GameLoop 结束写缓存会用旧副本覆盖 Online 字段，
+// 而 closeConnection 标记的是 rm.PlayerList，不会被覆盖。
+func cleanupOfflinePlayers(r *room.Room) {
+	if r == nil || r.Type != 2 {
+		return
+	}
+	rmMu.Lock()
+	defer rmMu.Unlock()
+	logCtx := context.Background()
+
+	// 从缓存读取最新房间信息（玩家列表、ID 等）
+	roomBytes := service.Cache().Get(logCtx, consts.RoomInfoPrefix+r.ID).Bytes()
+	if roomBytes == nil {
+		return
+	}
+	var roomInfo room.Room
+	if err := json.Unmarshal(roomBytes, &roomInfo); err != nil {
+		g.Log().Errorf(logCtx, "好友房清理离线玩家 房间 %s 反序列化失败: %v", r.ID, err)
+		return
+	}
+
+	remaining := make([]*room.Player, 0, len(roomInfo.Players))
+	cleaned := false
+	for _, p := range roomInfo.Players {
+		offline := false
+		if p.Type == room.Human {
+			if rp, ok := rm.PlayerList[p.UserName]; ok {
+				offline = !rp.Online
+			}
+		}
+		if offline {
+			removePlayerFromRoom(p)
+			cleaned = true
+			continue
+		}
+		remaining = append(remaining, p)
+	}
+	if !cleaned {
+		return
+	}
+
+	// 重排剩余玩家 ID（原房主掉线则由首位剩余玩家接任房主）
+	for i, p := range remaining {
+		p.ID = i
+	}
+	roomInfo.Players = remaining
+	roomInfo.NextPlayerID = len(remaining)
+
+	// 同步内存与缓存
+	rm.Rooms[roomInfo.ID] = &roomInfo
+	rJson, err := json.Marshal(&roomInfo)
+	if err != nil {
+		g.Log().Errorf(logCtx, "好友房清理离线玩家 房间 %s 序列化失败: %v", roomInfo.ID, err)
+		return
+	}
+	service.Cache().Set(logCtx, consts.RoomInfoPrefix+roomInfo.ID, rJson, 24*time.Hour)
+
+	// 房间无人则销毁
+	if len(remaining) == 0 {
+		delete(rm.Rooms, roomInfo.ID)
+		service.Cache().Remove(logCtx, consts.RoomInfoPrefix+roomInfo.ID)
+		return
+	}
+
+	// 通知剩余在线玩家刷新玩家列表
+	playerDTOs := getPlayers(&roomInfo)
+	for _, p := range remaining {
+		if p.Type == room.AI {
+			continue
+		}
+		msg := message.ChatMsg{
+			Type: consts.JoinRoom,
+			Data: gconv.String(playerDTOs),
+			From: p.UserName,
+		}
+		msgBytes, err := gjson.Encode(msg)
+		if err != nil {
+			g.Log().Errorf(logCtx, "用户 %s 消息编码失败: %v", p.UserName, err)
+			continue
+		}
+		if _, err := g.Redis().Publish(logCtx, consts.PlayerMsgPrefix+p.UserName, msgBytes); err != nil {
+			g.Log().Errorf(logCtx, "用户 %s 发送消息失败: %v", p.UserName, err)
+		}
+	}
+}
+
+// removePlayerFromRoom 从全局玩家表移除单个玩家并清除其缓存
+func removePlayerFromRoom(player *room.Player) {
+	if player == nil {
+		return
+	}
+	delete(rm.PlayerList, player.UserName)
+	service.Cache().Remove(context.Background(), consts.PlayerInfoPrefix+player.UserName)
 }
 
 /*

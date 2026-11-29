@@ -65,6 +65,8 @@ func init() {
 	if rm == nil {
 		rm = room.NewRoomManager()
 	}
+	// 注入好友房离线玩家清理回调（仅 Type==2 生效），GameLoop 一局结算后触发
+	rm.OfflineCleanup = cleanupOfflinePlayers
 	rmMu.Unlock()
 
 	clientCache = gcache.New()

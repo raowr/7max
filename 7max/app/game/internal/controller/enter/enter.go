@@ -2,6 +2,7 @@ package enter
 
 import (
 	"context"
+	"game/internal/consts"
 	"game/internal/controller/room"
 	"sync"
 	"sync/atomic"
@@ -58,6 +59,7 @@ func init() {
 	if rm == nil {
 		rm = room.NewRoomManager()
 	}
+	rm.OfflineCleanup = cleanupOfflinePlayers
 	rmMu.Unlock()
 	clientCache = gcache.New()
 }
@@ -129,6 +131,13 @@ func closeConnection(c *Client, reason string) {
 	}
 	c.mutex.Unlock()
 
+	// 标记玩家离线：好友房在本局结算后会清理该玩家；比赛房/AI房不做处理，保持原行为
+	rmMu.Lock()
+	if player, ok := rm.PlayerList[c.userID]; ok {
+		player.Online = false
+	}
+	rmMu.Unlock()
+
 	removed := removeClientIfMatch(c.userID, c)
 	g.Log().Infof(logCtx, "finish close connection, userID:%s, ptr:%p, cacheRemoved:%t", c.userID, c, removed)
 }
@@ -187,4 +196,87 @@ func getPlayers(roomInfo *room.Room) []*PlayerDTO {
 		}
 	}
 	return playerDTOs
+}
+
+// cleanupOfflinePlayers 好友房（Type==2）一局结算完成后，清理掉线的人类玩家。
+// 防止房主在好友掉线后无限重开游戏，导致离线好友持续被扣抽水与负分。
+// 比赛房/AI房（Type==1）不会调用此函数。
+func cleanupOfflinePlayers(roomInfo *room.Room) {
+	rmMu.Lock()
+	defer rmMu.Unlock()
+	if roomInfo == nil {
+		return
+	}
+
+	offline := make([]*room.Player, 0)
+	for _, p := range roomInfo.Players {
+		if p.Type == room.Human && !p.Online {
+			offline = append(offline, p)
+		}
+	}
+	if len(offline) == 0 {
+		return
+	}
+
+	for _, p := range offline {
+		removePlayerFromRoom(roomInfo, p)
+		g.Log().Infof(context.Background(), "好友房 %s 游戏结束，清理掉线玩家 userID:%s", roomInfo.ID, p.UserId)
+	}
+
+	// 房间已无在线玩家，直接销毁房间释放定时器
+	if len(roomInfo.Players) == 0 {
+		if roomInfo.Rgtimer != nil {
+			roomInfo.Rgtimer.Stop()
+			roomInfo.Rgtimer.Close()
+		}
+		delete(rm.Rooms, roomInfo.ID)
+		g.Log().Infof(context.Background(), "好友房 %s 已无在线玩家，房间销毁", roomInfo.ID)
+		return
+	}
+
+	// 通知剩余在线玩家刷新房间列表
+	playerDTOs := getPlayers(roomInfo)
+	roomInfo.SendRoomMessage(consts.JoinRoom, playerDTOs)
+}
+
+// removePlayerFromRoom 从房间移除单个玩家：关消息通道、从全局玩家表删除、重排玩家ID。
+// 调用方需持有 rmMu 写锁。
+func removePlayerFromRoom(roomInfo *room.Room, player *room.Player) {
+	isHomeowner := false
+	players := make([]*room.Player, 0, len(roomInfo.Players))
+	for _, p := range roomInfo.Players {
+		if p.UserId != player.UserId {
+			players = append(players, p)
+		}
+		if p.UserId == player.UserId && p.ID == 0 {
+			isHomeowner = true
+		}
+	}
+	roomInfo.Players = players
+	roomInfo.NextPlayerID = 0
+	if isHomeowner {
+		if len(roomInfo.Players) > 0 {
+			for _, p := range roomInfo.Players {
+				p.ID = roomInfo.NextPlayerID
+				roomInfo.NextPlayerID++
+			}
+		}
+	} else {
+		if len(roomInfo.Players) > 0 {
+			roomInfo.NextPlayerID = 1
+			for _, p := range roomInfo.Players {
+				if p.ID == 0 {
+					continue
+				}
+				p.ID = roomInfo.NextPlayerID
+				roomInfo.NextPlayerID++
+			}
+		}
+	}
+	if player.MsgChan != nil {
+		ch := player.MsgChan
+		player.MsgChan = nil
+		close(ch)
+	}
+	delete(rm.PlayerList, player.UserId)
 }

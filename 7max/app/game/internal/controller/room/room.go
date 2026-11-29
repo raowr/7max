@@ -38,6 +38,7 @@ func (room *Room) CreatePlayer(name string, playerType PlayerType) *Player {
 		CardNum:     5,
 		Point:       GetGameInitPoint(), //初始积分
 		RoomID:      room.ID,
+		Online:      true,
 		//UserId: 	 generateUserID(),//初始化用户ID
 	}
 	if player.Type == Human {
@@ -62,6 +63,7 @@ func (rm *RoomManager) CreateRoom(roomType int) *Room {
 		Status:    0, //未开始
 		Type:      roomType,
 	}
+	room.OfflineCleanup = rm.OfflineCleanup
 	room.Rgtimer.Add(context.Background(), 1*time.Second, room.GameLoop)
 	room.Rgtimer.Stop() //先停止
 
@@ -594,6 +596,10 @@ func (room *Room) GameLoop(ctx context.Context) {
 		room.TurnDeck = make([]Card, 0)
 		g.Log().Infof(ctx, "\n游戏结束！恭喜%s！获胜\n", winName)
 		wg.Wait()
+		// 好友房：结算完成后清理掉线玩家，防止房主无限重开让离线好友持续扣分
+		if room.Type == 2 && room.OfflineCleanup != nil {
+			room.OfflineCleanup(room)
+		}
 		return
 	}
 

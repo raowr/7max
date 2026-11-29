@@ -26,6 +26,7 @@ const (
 	PlayerPlayCardPrefix = "player:play:card:" //redis中玩家出牌的牌
 	PlayTimePrefix       = "playtime:"
 	LastRemindPrefix     = "last_remind:"
+	OnlinePrefix         = "online:" //玩家在线状态（存在=在线，好友房掉线清理依据）
 )
 
 var JwtKey = "db03d23b03ec405793b38f10592a2f34" // jwt密钥

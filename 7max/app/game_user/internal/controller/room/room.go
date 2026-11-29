@@ -44,6 +44,7 @@ func (room *Room) CreatePlayer(name string, playerType PlayerType) *Player {
 		CardNum:     5,
 		Point:       0, //GetGameInitPoint(), //初始积分
 		RoomID:      room.ID,
+		Online:      true,
 		//UserId: 	 generateUserID(),//初始化用户ID
 	}
 	//如果是好友房初始化默认积分，如果是段位房使用玩家积累的积分
@@ -100,6 +101,7 @@ func (rm *RoomManager) CreateRoom(roomType int) *Room {
 	// room.Rgtimer.Stop() //先停止
 
 	// 保存房间
+	room.OfflineCleanup = rm.OfflineCleanup
 	rm.Rooms[roomID] = room
 
 	return room
@@ -708,6 +710,10 @@ func (room *Room) GameLoop(ctx context.Context) {
 			service.Cache().Set(ctx, consts.RoomInfoPrefix+room.ID, roomJsonStr, 24*time.Hour)
 		}()
 		wg.Wait()
+		// 好友房一局结算完成后清理离线玩家，防止房主重开导致掉线玩家持续被扣分
+		if room.Type == 2 && room.OfflineCleanup != nil {
+			room.OfflineCleanup(room)
+		}
 		return
 	}
 
