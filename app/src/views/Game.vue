@@ -595,6 +595,7 @@ const toggleCard = (n) => {
 
 const checkOut = () => {
   // console.log(state.lastOutCards)
+  if (state.countdownPlayer !== 1) return false;
   if (selectedCards.value.length === 0) return false;
   const currentCards = selectedCards.value.map(cardId => {
     return state.deck.find(card => card.id === cardId);
