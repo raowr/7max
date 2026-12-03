@@ -444,8 +444,8 @@ const handleMessage = (data) => {
       startCountdown(getPlayerPosition(data.current) + 1, state.outCardTimeout)
       state.mustPid = data.mustPid
 
-      const cardType = cardUtil.getCardType(state.outCards.map(id => state.deck.find(c => c.id === id)).filter(Boolean))
-      const playedCards = state.outCards.map(id => state.deck.find(c => c.id === id)).filter(Boolean)
+      const cardType = cardUtil.getCardType(state.lastOutCards.map(id => state.deck.find(c => c.id === id)).filter(Boolean))
+      const playedCards = state.lastOutCards.map(id => state.deck.find(c => c.id === id)).filter(Boolean)
       let musicPath = ""
       switch (cardType) {
         case CARD_TYPE.SINGLE: musicPath = "single/" + playedCards[0].id; playSound(musicPath); break
