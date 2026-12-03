@@ -150,6 +150,13 @@ export function countRanks(cards) {
     }, {});
 }
 
+export function countValues(cards) {
+    return cards.reduce((count, card) => {
+        count[card.value] = (count[card.value] || 0) + 1;
+        return count;
+    }, {});
+}
+
 // 辅助函数：判断是否为同花
 function isFlush(cards) {
     const suit = cards[0].suit;
@@ -199,6 +206,14 @@ export function getRankByCount(countMap, targetCount) {
     return 0;
 }
 
+// 辅助函数：根据数量获取牌面value
+export function getValueByCount(countMap, targetCount) {
+    for (const [value, count] of Object.entries(countMap)) {
+        if (count === targetCount) return value;
+    }
+    return '';
+}
+
 // 辅助函数：获取排序后的牌点数组
 function getSortedRanks(cards, descending = false) {
     return cards.map(card => card.rank).sort((a, b) =>
@@ -212,7 +227,9 @@ export const cardUtil = {
     CARD_TYPE,
     getKeyIdByType, // 暴露按牌型获取关键ID的函数
     countRanks,
+    countValues,
     getRankByCount,
+    getValueByCount,
 };
 
 export default cardUtil;

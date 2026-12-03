@@ -449,17 +449,17 @@ const handleMessage = (data) => {
       let musicPath = ""
       switch (cardType) {
         case CARD_TYPE.SINGLE: musicPath = "single/" + playedCards[0].id; playSound(musicPath); break
-        case CARD_TYPE.PAIR: musicPath = "pair/" + playedCards[0].rank; playSound(musicPath); break
+        case CARD_TYPE.PAIR: musicPath = "pair/" + playedCards[0].value; playSound(musicPath); break
         case CARD_TYPE.STRAIGHT: musicPath = "straight/straight"; playSound(musicPath); break
         case CARD_TYPE.SUIT: musicPath = "suit/suit"; playSound(musicPath); break
         case CARD_TYPE.FULL_HOUSE:
-          let countFull = cardUtil.countRanks(playedCards)
-          let rankFull = cardUtil.getRankByCount(countFull, 3)
-          musicPath = "full_house/" + rankFull; playSound(musicPath); break
+          let countFull = cardUtil.countValues(playedCards)
+          let valueFull = cardUtil.getValueByCount(countFull, 3)
+          musicPath = "full_house/" + valueFull; playSound(musicPath); break
         case CARD_TYPE.FOUR_OF_A_KIND:
-          let countFour = cardUtil.countRanks(playedCards)
-          let rankFour= cardUtil.getRankByCount(countFour, 4)
-          musicPath = "four/" + rankFour; playSound(musicPath); break
+          let countFour = cardUtil.countValues(playedCards)
+          let valueFour = cardUtil.getValueByCount(countFour, 4)
+          musicPath = "four/" + valueFour; playSound(musicPath); break
         case CARD_TYPE.STRAIGHT_FLUSH: musicPath = "straight_flush/straight_flush"; playSound(musicPath); break
         default: playSound('default'); break
       }
@@ -594,7 +594,6 @@ const toggleCard = (n) => {
 }
 
 const checkOut = () => {
-  // console.log(state.lastOutCards)
   if (state.countdownPlayer !== 1) return false;
   if (selectedCards.value.length === 0) return false;
   const currentCards = selectedCards.value.map(cardId => {

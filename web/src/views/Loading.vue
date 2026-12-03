@@ -191,6 +191,8 @@ import card49Img from '@/assets/img/cards/49.png'
 import card50Img from '@/assets/img/cards/50.png'
 import card51Img from '@/assets/img/cards/51.png'
 import card52Img from '@/assets/img/cards/52.png'
+import card53Img from '@/assets/img/cards/53.png'
+import card54Img from '@/assets/img/cards/54.png'
 //出牌音频
 import single1 from '@/assets/music/single/1.mp3';
 import single2 from '@/assets/music/single/2.mp3';
@@ -244,6 +246,8 @@ import single49 from '@/assets/music/single/49.mp3';
 import single50 from '@/assets/music/single/50.mp3';
 import single51 from '@/assets/music/single/51.mp3';
 import single52 from '@/assets/music/single/52.mp3';
+import single53 from '@/assets/music/single/53.mp3';
+import single54 from '@/assets/music/single/54.mp3';
 import pair3 from '@/assets/music/pair/3.mp3';
 import pair4 from '@/assets/music/pair/4.mp3';
 import pair5 from '@/assets/music/pair/5.mp3';
@@ -252,11 +256,12 @@ import pair7 from '@/assets/music/pair/7.mp3';
 import pair8 from '@/assets/music/pair/8.mp3';
 import pair9 from '@/assets/music/pair/9.mp3';
 import pair10 from '@/assets/music/pair/10.mp3';
-import pair11 from '@/assets/music/pair/11.mp3';
-import pair12 from '@/assets/music/pair/12.mp3';
-import pair13 from '@/assets/music/pair/13.mp3';
-import pair14 from '@/assets/music/pair/14.mp3';
-import pair15 from '@/assets/music/pair/15.mp3';
+import pairJ from '@/assets/music/pair/J.mp3';
+import pairQ from '@/assets/music/pair/Q.mp3';
+import pairK from '@/assets/music/pair/K.mp3';
+import pairA from '@/assets/music/pair/A.mp3';
+import pair2 from '@/assets/music/pair/2.mp3';
+import pair鬼 from '@/assets/music/pair/鬼.mp3';
 import fullHouse3 from "@/assets/music/full_house/3.mp3";
 import fullHouse4 from "@/assets/music/full_house/4.mp3";
 import fullHouse5 from "@/assets/music/full_house/5.mp3";
@@ -265,11 +270,11 @@ import fullHouse7 from "@/assets/music/full_house/7.mp3";
 import fullHouse8 from "@/assets/music/full_house/8.mp3";
 import fullHouse9 from "@/assets/music/full_house/9.mp3";
 import fullHouse10 from "@/assets/music/full_house/10.mp3";
-import fullHouse11 from "@/assets/music/full_house/11.mp3";
-import fullHouse12 from "@/assets/music/full_house/12.mp3";
-import fullHouse13 from "@/assets/music/full_house/13.mp3";
-import fullHouse14 from "@/assets/music/full_house/14.mp3";
-import fullHouse15 from "@/assets/music/full_house/15.mp3";
+import fullHouseJ from "@/assets/music/full_house/J.mp3";
+import fullHouseQ from "@/assets/music/full_house/Q.mp3";
+import fullHouseK from "@/assets/music/full_house/K.mp3";
+import fullHouseA from "@/assets/music/full_house/A.mp3";
+import fullHouse2 from "@/assets/music/full_house/2.mp3";
 import four3 from "@/assets/music/four/3.mp3";
 import four4 from "@/assets/music/four/4.mp3";
 import four5 from "@/assets/music/four/5.mp3";
@@ -278,11 +283,11 @@ import four7 from "@/assets/music/four/7.mp3";
 import four8 from "@/assets/music/four/8.mp3";
 import four9 from "@/assets/music/four/9.mp3";
 import four10 from "@/assets/music/four/10.mp3";
-import four11 from "@/assets/music/four/11.mp3";
-import four12 from "@/assets/music/four/12.mp3";
-import four13 from "@/assets/music/four/13.mp3";
-import four14 from "@/assets/music/four/14.mp3";
-import four15 from "@/assets/music/four/15.mp3";
+import fourJ from "@/assets/music/four/J.mp3";
+import fourQ from "@/assets/music/four/Q.mp3";
+import fourK from "@/assets/music/four/K.mp3";
+import fourA from "@/assets/music/four/A.mp3";
+import four2 from "@/assets/music/four/2.mp3";
 import straight from "@/assets/music/straight/straight.mp3";
 import suit from "@/assets/music/suit/suit.mp3";
 import straightFlush from "@/assets/music/straight_flush/straight_flush.mp3";
@@ -443,6 +448,8 @@ export default {
         card50Img,      // 新增：卡片50
         card51Img,      // 新增：卡片51
         card52Img,      // 新增：卡片52
+        card53Img,      // 新增：卡片53
+        card54Img,      // 新增：卡片54
       ],
       audioPaths: [
           // gameBgMusic,       // 引入的背景音乐
@@ -504,6 +511,8 @@ export default {
             'single/50': single50,
             'single/51': single51,
             'single/52': single52,
+            'single/53': single53,
+            'single/54': single54,
             
             // 对子音效
             'pair/3': pair3,
@@ -514,11 +523,12 @@ export default {
             'pair/8': pair8,
             'pair/9': pair9,
             'pair/10': pair10,
-            'pair/11': pair11,
-            'pair/12': pair12,
-            'pair/13': pair13,
-            'pair/14': pair14,
-            'pair/15': pair15,
+            'pair/11': pairJ,
+            'pair/12': pairQ,
+            'pair/K': pairK,
+            'pair/14': pairA,
+            'pair/2': pair2,
+            'pair/鬼':pair鬼,
             
             // 葫芦音效
             'full_house/3': fullHouse3,
@@ -529,11 +539,11 @@ export default {
             'full_house/8': fullHouse8,
             'full_house/9': fullHouse9,
             'full_house/10': fullHouse10,
-            'full_house/11': fullHouse11,
-            'full_house/12': fullHouse12,
-            'full_house/13': fullHouse13,
-            'full_house/14': fullHouse14,
-            'full_house/15': fullHouse15,
+            'full_house/J': fullHouseJ,
+            'full_house/Q': fullHouseQ,
+            'full_house/K': fullHouseK,
+            'full_house/A': fullHouseA,
+            'full_house/2': fullHouse2,
             
             // 四条音效
             'four/3': four3,
@@ -544,11 +554,11 @@ export default {
             'four/8': four8,
             'four/9': four9,
             'four/10': four10,
-            'four/11': four11,
-            'four/12': four12,
-            'four/13': four13,
-            'four/14': four14,
-            'four/15': four15,
+            'four/J': fourJ,
+            'four/Q': fourQ,
+            'four/K': fourK,
+            'four/A': fourA,
+            'four/2': four2,
             
             // 其他牌型音效
             'straight/straight': straight,
