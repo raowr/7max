@@ -371,6 +371,14 @@ func containsCard(cards []Card, target Card) bool {
 
 // 主要处理函数
 func (ps *Player) Solve() map[int][][]Card {
+	// find* 在分组过程中会调用 ps.removeCards 消耗 ps.Cards，以保证同一张牌
+	// 不会被归入多个牌型。但 ps.Cards 是玩家真实手牌的唯一真相来源，绝不能被
+	// Solve 破坏——否则未被选中打出的分组牌会留在 handPattern 中，而 ps.Cards
+	// 已将其删除；下次 DecideCards 重建 handPattern 时这些牌便永久丢失，导致
+	// 本局总分不足 100。这里在 Solve 结束后还原完整手牌，使 handPattern 成为
+	// 纯派生视图。
+	savedCards := append([]Card(nil), ps.Cards...)
+
 	// 按照优先级顺序查找牌型
 	ps.findFlushes()   // 同花顺
 	ps.findFours()     // 4带1
@@ -380,6 +388,7 @@ func (ps *Player) Solve() map[int][][]Card {
 	ps.findPairs()     // 对子
 	ps.findSingles()   // 单牌
 
+	ps.Cards = savedCards
 	return ps.handPattern
 }
 

@@ -343,53 +343,34 @@ func removeCards(player *Player, cardType int, indices []int) {
 		idSet[id] = true
 	}
 
-	if player.Type == Human || !player.ReCard {
-		newCards := make([]Card, 0, len(player.Cards))
-		for _, card := range player.Cards {
-			if !idSet[card.Id] {
-				newCards = append(newCards, card)
-			}
-		}
-		player.Cards = newCards
-	} else {
-		for patternType, patternGroups := range player.handPattern {
-			newPatternGroups := make([][]Card, 0)
-			for _, group := range patternGroups {
-				newGroup := make([]Card, 0)
-				for _, card := range group {
-					if !idSet[card.Id] {
-						newGroup = append(newGroup, card)
-					}
-				}
-				// 只保留非空的牌组
-				if len(newGroup) > 0 {
-					newPatternGroups = append(newPatternGroups, newGroup)
-				}
-			}
-			player.handPattern[patternType] = newPatternGroups
-		}
-		//如果需要重新整理牌
-		if player.ReCard {
-			player.Cards = make([]Card, 0)
-			player.ReCard = false
-			if len(player.handPattern) > 0 {
-				for _, patternGroups := range player.handPattern {
-					for _, group := range patternGroups {
-						for _, card := range group {
-							player.Cards = append(player.Cards, card)
-						}
-					}
-				}
-			}
-			//重新整理牌
-			// if len(player.Cards) > 0 {
-			// 	player.handPattern = make(map[int][][]Card)
-			// 	player.Solve()
-			// }
+	// player.Cards 是手牌的唯一真相：始终按 Id 从中移除打出的牌
+	newCards := make([]Card, 0, len(player.Cards))
+	for _, card := range player.Cards {
+		if !idSet[card.Id] {
+			newCards = append(newCards, card)
 		}
 	}
-	player.ReCard = false
+	player.Cards = newCards
 
+	// 同步清理 handPattern 缓存：已打出的牌必须从所有分组中移除，
+	// 否则 DecideCards 跟牌时可能从残留分组中选出一张不在手里的牌，
+	// 导致重复出牌、重复计入 TurnDeck 分数（总分超过 100）。
+	for patternType, patternGroups := range player.handPattern {
+		newPatternGroups := make([][]Card, 0, len(patternGroups))
+		for _, group := range patternGroups {
+			newGroup := make([]Card, 0, len(group))
+			for _, card := range group {
+				if !idSet[card.Id] {
+					newGroup = append(newGroup, card)
+				}
+			}
+			// 只保留非空的牌组
+			if len(newGroup) > 0 {
+				newPatternGroups = append(newPatternGroups, newGroup)
+			}
+		}
+		player.handPattern[patternType] = newPatternGroups
+	}
 }
 
 // 判断牌型是否有效

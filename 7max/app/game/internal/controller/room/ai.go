@@ -78,7 +78,6 @@ func DecideCards(player, landlord *Player, lastPH int, lastCards []Card) (pokerH
 
 		} else { //5张的这样比较,需要整理一下牌
 			//重新整理牌
-			player.ReCard = true
 			player.handPattern = make(map[int][][]Card)
 			player.Solve()
 			pokerHandNew := make(map[int][][]Card, 0)
@@ -114,7 +113,6 @@ func DecideCards(player, landlord *Player, lastPH int, lastCards []Card) (pokerH
 	//情况1：如果AI是大就是必出的，选择出最小牌所在的牌组
 	if player.Must || len(lastCards) <= 0 {
 		//重新整理牌
-		player.ReCard = true
 		player.handPattern = make(map[int][][]Card)
 		player.Solve()
 		//先取最小牌在牌组中，

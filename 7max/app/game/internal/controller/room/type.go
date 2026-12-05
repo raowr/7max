@@ -57,7 +57,6 @@ type Player struct {
 	Pass        int              //是否跳过
 	handPattern map[int][][]Card //整理的牌型放数组中
 	CardNum     int              //牌数
-	ReCard      bool             //是否需要重新整理牌
 	Point       int64            //积分，总积分
 	UserId      string           //用户id
 	MsgChan     chan RoomMsg     // 玩家消息通道
