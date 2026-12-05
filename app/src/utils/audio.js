@@ -2,6 +2,7 @@ class AudioManager {
   constructor() {
     this.audioElements = new Map()
     this.currentBGM = null
+    this.bgmVolume = 1.0
   }
 
   preload(key, url) {
@@ -10,17 +11,11 @@ class AudioManager {
     this.audioElements.set(key, audio)
   }
 
-    // 添加播放一次的方法
-  playOnce(key) {
-    const audio = this.audioElements.get(key)
-    if (audio) {
-      // 克隆音频元素，避免影响原始音频
-      const clone = audio.cloneNode(true)
-      // 确保设置为非循环播放
-      clone.loop = false
-      // 播放音频并处理可能的错误
-      clone.play().catch(error => console.error('单次播放失败:', error))
-    }
+  setBGMVolume(volume) {
+    this.bgmVolume = volume
+    const audio = this.audioElements.get('bgm')
+    if (audio) audio.volume = volume
+    if (this.currentBGM) this.currentBGM.volume = volume
   }
 
   playBGM(key) {
@@ -29,7 +24,12 @@ class AudioManager {
     }
     const audio = this.audioElements.get(key)
     if (audio) {
-      audio.play().catch(error => console.error('BGM播放失败:', error))
+      audio.volume = this.bgmVolume
+      const playPromise = audio.play()
+      if (playPromise && playPromise.then) {
+        playPromise.then(() => { audio.volume = this.bgmVolume })
+          .catch(error => console.error('BGM播放失败:', error))
+      }
       this.currentBGM = audio
     }
   }
@@ -39,6 +39,19 @@ class AudioManager {
     if (audio) {
       const clone = audio.cloneNode(true)
       clone.play()
+    }
+  }
+
+      // 添加播放一次的方法
+  playOnce(key) {
+    const audio = this.audioElements.get(key)
+    if (audio) {
+      // 克隆音频元素，避免影响原始音频
+      const clone = audio.cloneNode(true)
+      // 确保设置为非循环播放
+      clone.loop = false
+      // 播放音频并处理可能的错误
+      clone.play().catch(error => console.error('单次播放失败:', error))
     }
   }
 

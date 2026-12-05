@@ -2,6 +2,7 @@ class AudioManager {
   constructor() {
     this.audioElements = new Map()
     this.currentBGM = null
+    this.bgmVolume = 1.0
   }
 
   preload(key, url) {
@@ -10,13 +11,25 @@ class AudioManager {
     this.audioElements.set(key, audio)
   }
 
+  setBGMVolume(volume) {
+    this.bgmVolume = volume
+    const audio = this.audioElements.get('bgm')
+    if (audio) audio.volume = volume
+    if (this.currentBGM) this.currentBGM.volume = volume
+  }
+
   playBGM(key) {
     if (this.currentBGM) {
       this.currentBGM.pause()
     }
     const audio = this.audioElements.get(key)
     if (audio) {
-      audio.play().catch(error => console.error('BGM播放失败:', error))
+      audio.volume = this.bgmVolume
+      const playPromise = audio.play()
+      if (playPromise && playPromise.then) {
+        playPromise.then(() => { audio.volume = this.bgmVolume })
+          .catch(error => console.error('BGM播放失败:', error))
+      }
       this.currentBGM = audio
     }
   }

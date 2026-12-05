@@ -230,6 +230,7 @@ onMounted(() => {
   }
   const bgmUrl = new URL('@/assets/music/game_bg1.mp3', import.meta.url).href;
   audioManager.preload('bgm', bgmUrl);
+  audioManager.setBGMVolume(0.2);
   const initBGMOnInteraction = () => {
     if (!bgmInitialized.value) {
       audioManager.playBGM('bgm')
@@ -267,6 +268,7 @@ onBeforeUnmount(() => {
   websocket.off('open', handleOpenForGetInfo)
   window.removeEventListener('resize', handleResize)
   clearInterval(timer1); clearInterval(timer2)
+  audioManager.setBGMVolume(1.0)
 })
 
 const initDeck = () => {
