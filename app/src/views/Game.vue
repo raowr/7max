@@ -48,11 +48,12 @@
     </section>
 
     <section class="actions-area">
-      <img  src='@/assets/img/btn_buchu.png' class="action-btn buchu"
+      <img v-if="!isSelfMustPlay" :src="isPassBtnPressed ? buchuDownImg : buchuImg" class="action-btn buchu"
         :style="{ transform: isPassBtnPressed ? 'scale(0.9)' : 'scale(1)' }"
         @click='pass()' @mousedown="isPassBtnPressed = true" @mouseup="isPassBtnPressed = false"
         @mouseleave="isPassBtnPressed = false" @touchstart="isPassBtnPressed = true"
         @touchend="isPassBtnPressed = false">
+      <img v-else src='@/assets/img/btn_buchu_hui.png' class="action-btn buchu disabled">
         
       <div :style="{ visibility: state.countdownPlayer == 1 ? 'visible' : 'hidden' }" class="cd-wrap">
         <svg width="56" height="56">
@@ -69,7 +70,7 @@
         <span class="cd-num big">{{ countdownPlayer1 }}</span>
       </div>
 
-      <img v-if="checkOut()" src='@/assets/img/btn_chupai.png' class="action-btn chupai"
+      <img v-if="checkOut()" :src="isChupaiBtnPressed ? chupaiDownImg : chupaiImg" class="action-btn chupai"
         :style="{ transform: isChupaiBtnPressed ? 'scale(0.9)' : 'scale(1)' }"
         @click='chupai()' @mousedown="isChupaiBtnPressed = true" @mouseup="isChupaiBtnPressed = false"
         @mouseleave="isChupaiBtnPressed = false" @touchstart="isChupaiBtnPressed = true"
@@ -148,6 +149,10 @@ import { getTouxiang } from '@/utils/touxiang'
 import { ElMessage, ElMessageBox } from 'element-plus';
 import winBg from '@/assets/img/ui/win_bg.png'
 import loseBg from '@/assets/img/ui/lose_bg.png'
+import buchuImg from '@/assets/img/btn_buchu.png'
+import buchuDownImg from '@/assets/img/btn_buchu_down.png'
+import chupaiImg from '@/assets/img/btn_chupai.png'
+import chupaiDownImg from '@/assets/img/btn_chupai_down.png'
 import { reconnectWebSocket } from '@/utils/websocketReconnect';
 
 const state = reactive({
@@ -202,6 +207,7 @@ const currentPlayerUid = ref(storage.local.get('user_id'))
 const currentPlayerId = ref(0)
 const proactivePass = ref(false)
 const roomType = ref(0)
+const isSelfMustPlay = computed(() => state.mustPid === currentPlayerId.value)
 
 
 
