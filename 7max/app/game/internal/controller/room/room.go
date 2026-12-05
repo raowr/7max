@@ -64,7 +64,7 @@ func (rm *RoomManager) CreateRoom(roomType int) *Room {
 		Type:      roomType,
 	}
 	room.OfflineCleanup = rm.OfflineCleanup
-	room.Rgtimer.Add(context.Background(), 1*time.Second, room.GameLoop)
+	room.Rgtimer.AddSingleton(context.Background(), 1*time.Second, room.GameLoop)
 	room.Rgtimer.Stop() //先停止
 
 	// 添加AI机器人
@@ -430,6 +430,27 @@ func isGameOver(room *Room) (isOver bool, overMsgData []*overMsg, winName string
 	if !isOver {
 		return false, nil, ""
 	}
+	//结算最后一手牌：有人打完手牌且牌堆已空时，本轮未分配的牌堆点数归打完牌的玩家
+	if len(room.TurnDeck) > 0 {
+		var inPoint int64 = 0
+		for _, v := range room.TurnDeck {
+			switch v.Value {
+			case "K", "10":
+				inPoint += 10
+			case "5":
+				inPoint += 5
+			default:
+				inPoint += 0
+			}
+		}
+		for _, player := range room.Players {
+			if player.CardNum == 0 {
+				player.InPoint += inPoint
+				break
+			}
+		}
+		room.TurnDeck = []Card{}
+	}
 	//判断胜利玩家
 	winer = room.Players[0]
 	for _, player := range room.Players {
@@ -450,6 +471,11 @@ func isGameOver(room *Room) (isOver bool, overMsgData []*overMsg, winName string
 		room.LastPH = 0
 		for _, player := range room.Players {
 			if player.Type == Human {
+				//将本局输赢计入总积分
+				player.Point += player.Win
+				if player.Point < 0 {
+					player.Point = 0
+				}
 				//计算抽水
 				commission := GetGameCommission()
 				if player.Point > commission {

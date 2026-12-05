@@ -629,7 +629,7 @@ func (c *Client) handlePlay(ctx context.Context) {
 
 	//初始化房间定时器
 	roomInfo.Rgtimer = gtimer.New()
-	roomInfo.Rgtimer.Add(context.Background(), 1*time.Second, roomInfo.GameLoop)
+	roomInfo.Rgtimer.AddSingleton(context.Background(), 1*time.Second, roomInfo.GameLoop)
 	roomInfo.Rgtimer.Stop()
 	roomInfo.MsgQueue = make(chan *actionv1.SendActionReq, 10)
 
