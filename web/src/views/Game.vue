@@ -494,15 +494,17 @@ const handleMessage = (data) => {
 
     state.allCardsNum = data.allCardsNum
 
-    state.player1InPoint = data.inPoint?.["0"] ?? 0
-    state.player2InPoint = data.inPoint?.["1"] ?? 0
+    const selfId = String(currentPlayerId.value)
+    const oppId = String(1 - currentPlayerId.value)
+    state.player1InPoint = data.inPoint?.[selfId] ?? 0
+    state.player2InPoint = data.inPoint?.[oppId] ?? 0
 
     state.cards = data.cards.sort((a, b) => b - a);
 
     state.outCards = []
     state.lastOutCards = []
 
-    state.player2CardsNum = data.playerCardNum?.["1"] ?? 0
+    state.player2CardsNum = data.playerCardNum?.[oppId] ?? 0
 
   }
   if (parsedData.type == "over") {
