@@ -628,6 +628,19 @@ func getMaxValue(pokerHand int, cards []Card) (maxVal int) {
 	return maxVal
 }
 
+func patternRequiredLen(pokerHand int) int {
+	switch pokerHand {
+	case SINGLE:
+		return 1
+	case PAIR:
+		return 2
+	case STRAIGHT, SUIT, THREE, FOUR, FLUSH:
+		return 5
+	default:
+		return 0
+	}
+}
+
 // 显示牌组
 func showCards(cards []Card) string {
 	if len(cards) == 0 {

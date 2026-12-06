@@ -8,23 +8,6 @@ func DecideCards(player, landlord *Player, lastPH int, lastCards []Card) (pokerH
 	if len(lastCards) > 0 {
 		pokerHandCards := make([][]Card, 0)
 		if lastPH == SINGLE || lastPH == PAIR { //单牌和对子这样比比较
-			for pokerHand, v := range player.handPattern {
-				if pokerHand == lastPH {
-					for _, v1 := range v {
-						if compareCards(lastPH, pokerHand, lastCards, v1) {
-							pokerHandCards = append(pokerHandCards, v1)
-						}
-					}
-				}
-			}
-			if len(pokerHandCards) > 0 {
-				playCards = pokerHandCards[0] //最小牌组
-				for _, v := range pokerHandCards {
-					if !compareCards(lastPH, lastPH, playCards, v) {
-						playCards = v
-					}
-				}
-			}
 			//先排序取最小牌
 			sort.Slice(player.Cards, func(i, j int) bool {
 				return player.Cards[i].Id < player.Cards[j].Id
