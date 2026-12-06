@@ -1047,7 +1047,7 @@ func (room *Room) GameLoop(ctx context.Context) {
 				for _, card := range room.Landlord.Cards {
 					cards = append(cards, card.Id)
 				}
-				go func(humanPlayer *Player) {
+				go func(humanPlayer *Player, humanCards []int) {
 					data, _ := json.Marshal(struct {
 						Cards          []int         `json:"cards"`
 						Current        int           `json:"current"`
@@ -1057,7 +1057,7 @@ func (room *Room) GameLoop(ctx context.Context) {
 						PlayerCardNum  map[int]int   `json:"playerCardNum"`  //玩家当前牌数
 						OutCardTimeout int           `json:"outCardTimeout"` //出牌最大时间(单位秒) /s
 					}{
-						Cards:          cards,
+						Cards:          humanCards,
 						Current:        room.Current,
 						InPoint:        playerInPoint,
 						MustPid:        mustPid,
@@ -1065,8 +1065,19 @@ func (room *Room) GameLoop(ctx context.Context) {
 						PlayerCardNum:  playerCardNum,
 						OutCardTimeout: GetOutCardTimeout(), //出牌最大时间(单位秒) /s
 					})
-					room.safeSendRoomMessage(msgType, data)
-				}(player)
+					msg := RoomMsg{
+						Type: msgType,
+						Data: gconv.String(data),
+					}
+					msgBytes, err := gjson.Encode(msg)
+					if err != nil {
+						g.Log().Errorf(ctx, "用户 %s 消息编码失败: %v", humanPlayer.UserName, err)
+						return
+					}
+					if _, err := room.pubClient.Publish(ctx, consts.PlayerMsgPrefix+humanPlayer.UserName, msgBytes); err != nil {
+						g.Log().Errorf(ctx, "用户 %s 发送消息失败: %v", humanPlayer.UserName, err)
+					}
+				}(player, cards)
 			}
 		}
 		roomJsonStr, err := json.Marshal(room)

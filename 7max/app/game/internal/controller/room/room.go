@@ -901,7 +901,7 @@ func (room *Room) GameLoop(ctx context.Context) {
 				for _, card := range room.Landlord.Cards {
 					cards = append(cards, card.Id)
 				}
-				go func(humanPlayer *Player) {
+				go func(humanPlayer *Player, humanCards []int) {
 					data, _ := json.Marshal(struct {
 						Cards          []int         `json:"cards"`
 						Current        int           `json:"current"`
@@ -911,7 +911,7 @@ func (room *Room) GameLoop(ctx context.Context) {
 						PlayerCardNum  map[int]int   `json:"playerCardNum"`  //玩家当前牌数
 						OutCardTimeout int           `json:"outCardTimeout"` //出牌最大时间(单位秒) /s
 					}{
-						Cards:          cards,
+						Cards:          humanCards,
 						Current:        room.Current,
 						InPoint:        playerInPoint,
 						MustPid:        mustPid,
@@ -919,8 +919,20 @@ func (room *Room) GameLoop(ctx context.Context) {
 						PlayerCardNum:  playerCardNum,
 						OutCardTimeout: GetOutCardTimeout(), //出牌最大时间(单位秒) /s
 					})
-					room.safeSendRoomMessage(msgType, data)
-				}(player)
+					room.mutex.RLock()
+					msgChan := humanPlayer.MsgChan
+					room.mutex.RUnlock()
+					if msgChan != nil {
+						select {
+						case msgChan <- RoomMsg{
+							Type: msgType,
+							Data: gconv.String(data),
+						}:
+						default:
+							g.Log().Warningf(ctx, "发送给玩家 %s 的手牌消息阻塞（通道满）", humanPlayer.Name)
+						}
+					}
+				}(player, cards)
 			}
 		}
 
