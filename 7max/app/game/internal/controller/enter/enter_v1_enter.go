@@ -174,7 +174,7 @@ func (c *Client) handleInitRoom() {
 	defer rmMu.Unlock()
 	c.clearRoom()
 	roomInfo := rm.CreateRoom(1)
-	playerName := "美女"
+	playerName := "我"
 	humanPlayer := roomInfo.CreatePlayer(playerName, room.Human)
 	humanPlayer.UserId = c.userID
 	c.pid = humanPlayer.ID
@@ -231,7 +231,7 @@ func (c *Client) handleInitRoom() {
 		}
 		aiNum := len(roomInfo.Players)
 		for i := 0; i < 2-aiNum; i++ {
-			aiName := fmt.Sprintf("帅锅%d号", aiNum+i+1)
+			aiName := faker.ChineseName()
 			roomInfo.CreatePlayer(aiName, room.AI)
 		}
 
