@@ -102,6 +102,7 @@ func (rm *RoomManager) CreateRoom(roomType int) *Room {
 
 	// 保存房间
 	room.OfflineCleanup = rm.OfflineCleanup
+	room.HasOnlineConnection = rm.HasOnlineConnection
 	rm.Rooms[roomID] = room
 
 	return room
@@ -714,7 +715,7 @@ func (room *Room) GameLoop(ctx context.Context) {
 			if err != nil {
 				g.Log().Error(ctx, err)
 			}
-			service.Cache().Set(ctx, consts.RoomInfoPrefix+room.ID, roomJsonStr, 24*time.Hour)
+			service.Cache().Set(ctx, consts.RoomInfoPrefix+room.ID, roomJsonStr, GetRoomTTL())
 		}()
 		wg.Wait()
 		// 好友房一局结算完成后清理离线玩家，防止房主重开导致掉线玩家持续被扣分
@@ -1072,7 +1073,7 @@ func (room *Room) GameLoop(ctx context.Context) {
 		if err != nil {
 			g.Log().Error(ctx, err)
 		}
-		service.Cache().Set(ctx, consts.RoomInfoPrefix+room.ID, roomJsonStr, 24*time.Hour)
+		service.Cache().Set(ctx, consts.RoomInfoPrefix+room.ID, roomJsonStr, GetRoomTTL())
 
 		//发送日志 玩家不出牌
 		log_game.SendLog(&log_gamev1.SendLogReq{
@@ -1156,7 +1157,7 @@ func (room *Room) GameLoop(ctx context.Context) {
 		if err != nil {
 			g.Log().Error(ctx, err)
 		}
-		service.Cache().Set(ctx, consts.RoomInfoPrefix+room.ID, roomJsonStr, 24*time.Hour)
+		service.Cache().Set(ctx, consts.RoomInfoPrefix+room.ID, roomJsonStr, GetRoomTTL())
 
 		//发送日志 玩家出牌
 		log_game.SendLog(&log_gamev1.SendLogReq{

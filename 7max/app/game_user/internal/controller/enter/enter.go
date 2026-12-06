@@ -6,7 +6,9 @@ package enter
 
 import (
 	"context"
+	"game_user/internal/consts"
 	"game_user/internal/controller/room"
+	"game_user/internal/service"
 	"sync"
 	"time"
 
@@ -72,6 +74,22 @@ func init() {
 
 	// 注入好友房游戏结束清理离线玩家的回调（避免 room 包反向依赖 enter 包）
 	rm.OfflineCleanup = cleanupOfflinePlayers
+
+	// 注入房间在线连接判断回调：先查本进程内存 PlayerList.Online，兜底查 redis online key 以兼容多实例部署
+	rm.HasOnlineConnection = func(r *room.Room) bool {
+		for _, p := range r.Players {
+			if p.Type != room.Human || p.UserName == "" {
+				continue
+			}
+			if rp, ok := rm.PlayerList[p.UserName]; ok && rp.Online {
+				return true
+			}
+			if service.Cache().Get(cacheCtx, consts.OnlinePrefix+p.UserName).Bytes() != nil {
+				return true
+			}
+		}
+		return false
+	}
 
 	clientCache = gcache.New()
 

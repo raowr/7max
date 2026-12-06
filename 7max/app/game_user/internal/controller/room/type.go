@@ -67,36 +67,39 @@ type Player struct {
 
 // 房间结构体
 type Room struct {
-	ID             string
-	Players        []*Player
-	Deck           []Card
-	Landlord       *Player
-	Current        int
-	LastCards      []Card
-	LastPH         int
-	Turn           int
-	IsPlaying      bool
-	Rgtimer        *gtimer.Timer `json:"-"` // 忽略
-	OutStarTime    int
-	passCount      int
-	NextPlayerID   int
-	Status         int
-	mutex          sync.RWMutex `json:"-"` // 忽略
-	Type           int
-	subConn        gredis.Conn            `json:"-"` // 忽略
-	subClient      *gredis.Redis          `json:"-"` // 忽略
-	pubClient      *gredis.Redis          `json:"-"` // 忽略
-	MsgQueue       chan *v1.SendActionReq `json:"-"` // 忽略
-	MsgCancel      context.CancelFunc     `json:"-"` // 忽略 ← 核心问题
-	TurnDeck       []Card                 //当前牌组
-	OfflineCleanup func(*Room)            `json:"-"` //游戏结束清理离线玩家回调（仅好友房，由 enter 包注入）
+	ID                  string
+	Players             []*Player
+	Deck                []Card
+	Landlord            *Player
+	Current             int
+	LastCards           []Card
+	LastPH              int
+	Turn                int
+	IsPlaying           bool
+	Rgtimer             *gtimer.Timer `json:"-"` // 忽略
+	OutStarTime         int
+	passCount           int
+	NextPlayerID        int
+	Status              int
+	mutex               sync.RWMutex `json:"-"` // 忽略
+	Type                int
+	subConn             gredis.Conn            `json:"-"` // 忽略
+	subClient           *gredis.Redis          `json:"-"` // 忽略
+	pubClient           *gredis.Redis          `json:"-"` // 忽略
+	MsgQueue            chan *v1.SendActionReq `json:"-"` // 忽略
+	MsgCancel           context.CancelFunc     `json:"-"` // 忽略 ← 核心问题
+	TurnDeck            []Card                 //当前牌组
+	OfflineCleanup      func(*Room)            `json:"-"` //游戏结束清理离线玩家回调（仅好友房，由 enter/action 包注入）
+	HeartbeatTimer      *gtimer.Timer          `json:"-"` //房间心跳定时器（有在线连接时定时续期房间TTL）
+	HasOnlineConnection func(*Room) bool       `json:"-"` //判断房间内是否有在线连接（外部注入，默认查 redis online key）
 }
 
 // 房间管理器
 type RoomManager struct {
-	Rooms          map[string]*Room
-	PlayerList     map[string]*Player
-	OfflineCleanup func(*Room) //游戏结束清理离线玩家回调（仅好友房，由 enter 包注入）
+	Rooms               map[string]*Room
+	PlayerList          map[string]*Player
+	OfflineCleanup      func(*Room)      //游戏结束清理离线玩家回调（仅好友房，由 enter/action 包注入）
+	HasOnlineConnection func(*Room) bool //判断房间内是否有在线连接（由 enter/action 包注入，默认查 redis online key）
 }
 
 // 对子查找类型

@@ -136,6 +136,10 @@ func (c *ControllerV1) Enter(ctx context.Context, req *v1.EnterReq) (res *v1.Ent
 	rmMu.Lock()
 	if p, ok := rm.PlayerList[userName]; ok {
 		p.Online = true
+		// 若玩家已在房间中，确保房间心跳处于运行状态（覆盖进程重启后内存注册表为空的场景）
+		if p.RoomID != "" {
+			room.StartHeartbeatByID(p.RoomID)
+		}
 	}
 	rmMu.Unlock()
 
@@ -222,6 +226,7 @@ func (c *Client) handleInitRoom(ctx context.Context) {
 	c.clearRoom(ctx)
 	// 创建新房间和玩家
 	roomInfo := rm.CreateRoom(1) //创建比赛房
+	roomInfo.StartHeartbeat()
 	humanPlayer := roomInfo.CreatePlayer(c.userName, room.Human)
 	humanPlayer.UserName = c.userName
 	c.pid = humanPlayer.ID
@@ -259,7 +264,7 @@ func (c *Client) handleInitRoom(ctx context.Context) {
 	if err != nil {
 		g.Log().Error(ctx, err)
 	}
-	service.Cache().Set(ctx, consts.RoomInfoPrefix+roomInfo.ID, roomJsonStr, 24*time.Hour)
+	service.Cache().Set(ctx, consts.RoomInfoPrefix+roomInfo.ID, roomJsonStr, room.GetRoomTTL())
 
 	playerDTOs := getPlayers(roomInfo)
 
@@ -299,7 +304,7 @@ func (c *Client) handleInitRoom(ctx context.Context) {
 		if err != nil {
 			g.Log().Error(ctx, err)
 		}
-		service.Cache().Set(ctx, consts.RoomInfoPrefix+roomInfo.ID, roomJsonStr, 24*time.Hour)
+		service.Cache().Set(ctx, consts.RoomInfoPrefix+roomInfo.ID, roomJsonStr, room.GetRoomTTL())
 
 		// 创建一个临时结构体，只包含可序列化的字段
 		playerDTOs := getPlayers(roomInfo)
@@ -327,6 +332,7 @@ func (c *Client) handleCreateRoom(ctx context.Context) {
 	c.clearRoom(ctx)
 
 	roomInfo := rm.CreateRoom(2) //创建好友房
+	roomInfo.StartHeartbeat()
 	// c.safeSendToRoomChan(ctx, roomInfo)
 
 	playerName := c.userName
@@ -348,7 +354,7 @@ func (c *Client) handleCreateRoom(ctx context.Context) {
 	if err != nil {
 		g.Log().Error(ctx, err)
 	}
-	service.Cache().Set(ctx, consts.RoomInfoPrefix+roomInfo.ID, roomJsonStr, 24*time.Hour)
+	service.Cache().Set(ctx, consts.RoomInfoPrefix+roomInfo.ID, roomJsonStr, room.GetRoomTTL())
 
 	// 推送玩家列表（处理JSON错误）
 	playerDTOs := getPlayers(roomInfo)
@@ -466,7 +472,8 @@ func (c *Client) handleJoinRoom(ctx context.Context, data string) {
 	if err != nil {
 		g.Log().Error(ctx, err)
 	}
-	service.Cache().Set(ctx, consts.RoomInfoPrefix+roomInfo.ID, roomJsonStr, 24*time.Hour)
+	service.Cache().Set(ctx, consts.RoomInfoPrefix+roomInfo.ID, roomJsonStr, room.GetRoomTTL())
+	room.StartHeartbeatByID(roomInfo.ID)
 
 	playerDTOs := getPlayers(&roomInfo)
 
@@ -542,7 +549,7 @@ func (c *Client) handleLeaveRoom(ctx context.Context) {
 	if err != nil {
 		g.Log().Error(ctx, err)
 	}
-	service.Cache().Set(ctx, consts.RoomInfoPrefix+roomInfo.ID, roomJsonStr, 24*time.Hour)
+	service.Cache().Set(ctx, consts.RoomInfoPrefix+roomInfo.ID, roomJsonStr, room.GetRoomTTL())
 
 	// 创建一个临时结构体，只包含可序列化的字段
 	playerDTOs := getPlayers(roomInfo)
@@ -959,7 +966,7 @@ func (c *Client) closeConnection(reason string) {
 					}
 				}
 				if rJson, err := json.Marshal(&r); err == nil {
-					service.Cache().Set(logCtx, consts.RoomInfoPrefix+r.ID, rJson, 24*time.Hour)
+					service.Cache().Set(logCtx, consts.RoomInfoPrefix+r.ID, rJson, room.GetRoomTTL())
 				}
 			}
 		}
@@ -995,8 +1002,24 @@ func (c *Client) clearRoom(ctx context.Context) {
 		return
 	}
 
+	// 从旧房间移除当前玩家，确保房间心跳不会把已离开（但仍在线发心跳）的玩家误判为仍在房间内
+	players := make([]*room.Player, 0, len(roomInfo.Players))
+	for _, player := range roomInfo.Players {
+		if player.UserName != playerInfo.UserName {
+			players = append(players, player)
+		}
+	}
+	roomInfo.Players = players
+
 	if roomInfo.Type == 1 || len(roomInfo.Players) <= 0 {
 		service.Cache().Remove(ctx, consts.RoomInfoPrefix+playerInfo.RoomID)
+	} else {
+		// 好友房还有其他玩家：写回已移除当前玩家的房间，保持 TTL
+		roomJsonStr, err := json.Marshal(roomInfo)
+		if err != nil {
+			g.Log().Error(ctx, err)
+		}
+		service.Cache().Set(ctx, consts.RoomInfoPrefix+roomInfo.ID, roomJsonStr, room.GetRoomTTL())
 	}
 	service.Cache().Remove(ctx, consts.PlayerInfoPrefix+c.userName)
 
@@ -1081,7 +1104,10 @@ func cleanupOfflinePlayers(r *room.Room) {
 		g.Log().Errorf(logCtx, "好友房清理离线玩家 房间 %s 序列化失败: %v", roomInfo.ID, err)
 		return
 	}
-	service.Cache().Set(logCtx, consts.RoomInfoPrefix+roomInfo.ID, rJson, 24*time.Hour)
+	service.Cache().Set(logCtx, consts.RoomInfoPrefix+roomInfo.ID, rJson, room.GetRoomTTL())
+
+	// 清理离线玩家后，若仍有在线玩家则确保心跳继续运行
+	room.StartHeartbeatByID(roomInfo.ID)
 
 	// 房间无人则销毁
 	if len(remaining) == 0 {

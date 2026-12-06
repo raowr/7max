@@ -3,6 +3,7 @@ package room
 import (
 	"context"
 	"game_user/internal/service"
+	"time"
 
 	"github.com/gogf/gf/v2/frame/g"
 )
@@ -31,4 +32,23 @@ func GetGameInitPoint() int64 {
 // 初始化玩家积分
 func GetAllowedOrigin() string {
 	return g.Cfg().MustGet(context.Background(), "game.allowedOrigin").String() //初始化积分(玩家初始进来送的积分)
+}
+
+// 房间缓存空闲存活时间：房间内无在线连接后多久过期清理。
+// 有在线连接时由心跳定时器定期续期，因此该值仅决定"最后一个连接断开后多久房间被清理"。
+func GetRoomTTL() time.Duration {
+	d := g.Cfg().MustGet(context.Background(), "game.roomTTL").Duration()
+	if d <= 0 {
+		return 30 * time.Minute
+	}
+	return d
+}
+
+// 房间心跳间隔：有在线连接时每隔多久推送一次心跳并续期房间TTL
+func GetHeartbeatInterval() time.Duration {
+	d := g.Cfg().MustGet(context.Background(), "game.heartbeatInterval").Duration()
+	if d <= 0 {
+		return 10 * time.Second
+	}
+	return d
 }
